@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Sınıf Fen Bilimleri - Enerji Dönüşümleri Simülasyonu</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --success: #059669;
+      --ek-color: #2563eb;      /* Kinetik Enerji */
+      --ep-color: #10b981;      /* Çekim Potansiyel Enerjisi */
+      --em-color: #8b5cf6;      /* Mekanik Enerji */
+      --q-color: #ef4444;       /* Isıya Dönüşen Enerji */
+      --et-color: #0f172a;      /* Toplam Enerji */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scenario-select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--danger);
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-off {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-on {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .explanation-box .exp-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .explanation-box p {
+      font-size: 0.98rem;
+      color: #1e293b;
+      font-weight: 500;
+    }
+
+    .model-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .energy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .energy-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .energy-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .energy-name {
+      font-weight: 700;
+    }
+
+    .energy-value {
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.04s linear;
+    }
+
+    .bar-ek { background: var(--ek-color); }
+    .bar-ep { background: var(--ep-color); }
+    .bar-em { background: var(--em-color); }
+    .bar-q  { background: var(--q-color); }
+    .bar-et { background: var(--et-color); }
+
+    .formula-summary {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .init-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Enerji Dönüşümleri Simülasyonu (7. Sınıf Fen Bilimleri)</h1>
+      <p>Dışarıdan enerji verilmeyen basit model: Salıncak ve sarkaç hareketinde kinetik, potansiyel, mekanik, ısı ve toplam enerji değişimi (Joule).</p>
+    </header>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="scenarioSelect" style="font-weight: 600;">Senaryo:</label>
+        <select id="scenarioSelect" class="scenario-select">
+          <option value="salincak">Salıncak</option>
+          <option value="sarkac">Sarkaç</option>
+          <option value="ziplayan_top">Zıplayan Top</option>
+        </select>
+
+        <button id="togglePlayBtn" class="btn-primary">Başlat</button>
+        <button id="resetBtn" class="btn-secondary">Sıfırla</button>
+      </div>
+
+      <div class="control-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="frictionToggle" />
+          <span>Sürtünme</span>
+          <span id="frictionBadge" class="badge badge-off">Kapalı</span>
+        </label>
+        <span class="init-info" id="initCondText">Başlangıç: Açılış açısı 60°, Hız 0 m/s</span>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Hareket Alanı ve Anlık Açıklama -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="simTitle">Hareket Görünümü: Salıncak</span>
+          <span id="stateTag" class="badge" style="background:#e0e7ff;color:#1e40af;">Durduruldu</span>
+        </div>
+
+        <canvas id="simCanvas" width="560" height="390"></canvas>
+
+        <div class="explanation-box">
+          <div class="exp-title">Enerji Dönüşümü Açıklaması</div>
+          <p id="explanationText">Simülasyonu başlatmak için "Başlat" düğmesine basın. Cisim en yüksek noktada hareketsizdir ve yalnızca çekim potansiyel enerjisine sahiptir.</p>
+        </div>
+
+        <p class="model-note" id="modelNoteText">
+          Basit model notu: Dışarıdan enerji eklenmez; bu senaryoda esneklik potansiyel enerjisi yoktur. Sürtünme kapalıyken kinetik ve çekim potansiyel enerjisinin toplamı sabit kalır.
+        </p>
+      </div>
+
+      <!-- Enerji Çubukları (Joule) -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Enerji Göstergeleri (J)</span>
+          <span style="font-size:0.82rem;color:var(--muted);font-weight:500;">Toplam Sabit: <strong id="totalConstLabel">20.0 J</strong></span>
+        </div>
+
+        <div class="energy-list">
+          <div class="energy-item">
+            <div class="energy-header">
+              <span class="energy-name" style="color:var(--ek-color);">Kinetik Enerji (E<sub>k</sub>)</span>
+              <span class="energy-value" id="valEk">0.0 J</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-ek" id="barEk"></div>
+            </div>
+          </div>
+
+          <div class="energy-item">
+            <div class="energy-header">
+              <span class="energy-name" style="color:var(--ep-color);">Çekim Potansiyel Enerjisi (E<sub>p</sub>)</span>
+              <span class="energy-value" id="valEp">20.0 J</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-ep" id="barEp"></div>
+            </div>
+          </div>
+
+          <div class="energy-item">
+            <div class="energy-header">
+              <span class="energy-name" style="color:var(--em-color);">Mekanik Enerji (E<sub>k</sub> + E<sub>p</sub>)</span>
+              <span class="energy-value" id="valEm">20.0 J</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-em" id="barEm"></div>
+            </div>
+          </div>
+
+          <div class="energy-item" id="heatItem">
+            <div class="energy-header">
+              <span class="energy-name" style="color:var(--q-color);">Isıya Dönüşen Enerji (Q)</span>
+              <span class="energy-value" id="valQ">0.0 J</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-q" id="barQ"></div>
+            </div>
+          </div>
+
+          <div class="energy-item">
+            <div class="energy-header">
+              <span class="energy-name" style="color:var(--et-color);">Toplam Enerji</span>
+              <span class="energy-value" id="valEt">20.0 J</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-et" id="barEt"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-summary">
+          <span>m = 2 kg, g = 10 N/kg</span>
+          <span id="formulaRight">E<sub>toplam</sub> = E<sub>k</sub> + E<sub>p</sub> + Q</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("simCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const scenarioSelect = document.getElementById("scenarioSelect");
+      const togglePlayBtn = document.getElementById("togglePlayBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const frictionToggle = document.getElementById("frictionToggle");
+      const frictionBadge = document.getElementById("frictionBadge");
+      const stateTag = document.getElementById("stateTag");
+      const simTitle = document.getElementById("simTitle");
+      const initCondText = document.getElementById("initCondText");
+      const explanationText = document.getElementById("explanationText");
+      const modelNoteText = document.getElementById("modelNoteText");
+      const totalConstLabel = document.getElementById("totalConstLabel");
+      const formulaRight = document.getElementById("formulaRight");
+
+      const valEk = document.getElementById("valEk");
+      const valEp = document.getElementById("valEp");
+      const valEm = document.getElementById("valEm");
+      const valQ  = document.getElementById("valQ");
+      const valEt = document.getElementById("valEt");
+
+      const barEk = document.getElementById("barEk");
+      const barEp = document.getElementById("barEp");
+      const barEm = document.getElementById("barEm");
+      const barQ  = document.getElementById("barQ");
+      const barEt = document.getElementById("barEt");
+
+      // Sabit fizik parametreleri (temiz Joule değerleri için)
+      const MASS = 2.0;       // kg
+      const GRAVITY = 10.0;   // N/kg (m/s^2)
+      const LENGTH = 2.0;     // m (ip/zincir uzunluğu)
+      const INIT_ANGLE_DEG = 60;
+      const INIT_ANGLE_RAD = (INIT_ANGLE_DEG * Math.PI) / 180;
+      const INIT_OMEGA = 0.0; // Başlangıç hızı sıfır (ilk konumdan serbest bırakılıyor)
+
+      // Zıplayan top için sabit başlangıç yüksekliği: h0 = 1.0 m -> Ep0 = 2 * 10 * 1 = 20 J
+      const BALL_H0 = 1.0;
+
+      // Başlangıç toplam enerji (20.0 J)
+      const INITIAL_TOTAL_ENERGY = MASS * GRAVITY * LENGTH * (1 - Math.cos(INIT_ANGLE_RAD));
+
+      let scenario = "salincak";
+      let isRunning = false;
+      let frictionOn = false;
+
+      // Sarkaç / Salıncak durumu
+      let theta = INIT_ANGLE_RAD;
+      let omega = INIT_OMEGA;
+      let dirSign = -1; // Sürtünmesiz modda başlangıçta sola doğru hareket yönü
+      let heatEnergy = 0;
+
+      // Zıplayan top durumu
+      let ballY = BALL_H0; // yerden yükseklik (m)
+      let ballV = 0.0;     // düşey hız (m/s), yukarı pozitif
+
+      let lastTimestamp = null;
+
+      function resetSimulation() {
+        isRunning = false;
+        togglePlayBtn.textContent = "Başlat";
+        stateTag.textContent = "Durduruldu";
+        stateTag.style.background = "#e0e7ff";
+        stateTag.style.color = "#1e40af";
+        lastTimestamp = null;
+
+        theta = INIT_ANGLE_RAD;
+        omega = INIT_OMEGA;
+        dirSign = -1;
+        heatEnergy = 0;
+
+        ballY = BALL_H0;
+        ballV = 0.0;
+
+        updateUI(0, INITIAL_TOTAL_ENERGY, 0, INITIAL_TOTAL_ENERGY);
+      }
+
+      function updateScenarioLabels() {
+        if (scenario === "salincak") {
+          simTitle.textContent = "Hareket Görünümü: Salıncak";
+          initCondText.textContent = "Başlangıç: Açı 60°, Hız 0 m/s";
+          modelNoteText.textContent =
+            "Basit model notu: Dışarıdan enerji eklenmez; esneklik potansiyel enerjisi yoktur. Sürtünme kapalıyken kinetik ve çekim potansiyel enerjisinin toplamı sabit kalır.";
+        } else if (scenario === "sarkac") {
+          simTitle.textContent = "Hareket Görünümü: Sarkaç";
+          initCondText.textContent = "Başlangıç: Açı 60°, Hız 0 m/s";
+          modelNoteText.textContent =
+            "Basit model notu: Dışarıdan enerji eklenmez; esneklik potansiyel enerjisi yoktur. Sürtünme kapalıyken kinetik ve çekim potansiyel enerjisinin toplamı sabit kalır.";
+        } else {
+          simTitle.textContent = "Hareket Görünümü: Zıplayan Top";
+          initCondText.textContent = "Başlangıç: Yükseklik 1.0 m, Hız 0 m/s";
+          modelNoteText.textContent =
+            "Basit model notu: Dışarıdan enerji verilmez; bu basit modelde ses ihmal edilmiştir. Sürtünme kapalıyken toplam enerji sabit kalır.";
+        }
+      }
+
+      function setFrictionUI() {
+        frictionOn = frictionToggle.checked;
+        if (frictionOn) {
+          frictionBadge.textContent = "Açık";
+          frictionBadge.className = "badge badge-on";
+          formulaRight.innerHTML = "E<sub>toplam</sub> = E<sub>k</sub> + E<sub>p</sub> + Q (Sabit)";
+        } else {
+          frictionBadge.textContent = "Kapalı";
+          frictionBadge.className = "badge badge-off";
+          heatEnergy = 0;
+          formulaRight.innerHTML = "E<sub>toplam</sub> = E<sub>k</sub> + E<sub>p</sub> (Sabit)";
+        }
+      }
+
+      function stepPendulum(dt) {
+        // Adımları küçük alt adımlara bölerek kararlılık sağla
+        const subSteps = 8;
+        const h = dt / subSteps;
+
+        if (!frictionOn) {
+          // Sürtünme kapalı: Mekanik enerji (Ek + Ep) kesin olarak korunur
+          for (let i = 0; i < subSteps; i++) {
+            const epNow = MASS * GRAVITY * LENGTH * (1 - Math.cos(theta));
+            const ekNow = Math.max(0, INITIAL_TOTAL_ENERGY - epNow);
+            const speed = Math.sqrt((2 * ekNow) / MASS);
+            omega = dirSign * (speed / LENGTH);
+
+            theta += omega * h;
+
+            // Dönüş noktalarında yön değiştir
+            if (theta <= -INIT_ANGLE_RAD) {
+              theta = -INIT_ANGLE_RAD;
+              dirSign = 1;
+            } else if (theta >= INIT_ANGLE_RAD) {
+              theta = INIT_ANGLE_RAD;
+              dirSign = -1;
+            }
+          }
+
+          const ep = MASS * GRAVITY * LENGTH * (1 - Math.cos(theta));
+          const ek = Math.max(0, INITIAL_TOTAL_ENERGY - ep);
+          const em = ek + ep;
+          return { ek, ep, em, q: 0, et: INITIAL_TOTAL_ENERGY };
+        } else {
+          // Sürtünme açık: Sönümleme ile mekanik enerji ısıya dönüşür, toplam enerji sabit kalır
+          const damping = 0.42;
+          for (let i = 0; i < subSteps; i++) {
+            const alpha = -(GRAVITY / LENGTH) * Math.sin(theta) - damping * omega;
+            omega += alpha * h;
+            theta += omega * h;
+          }
+
+          const ep = Math.max(0, MASS * GRAVITY * LENGTH * (1 - Math.cos(theta)));
+          const ek = Math.max(0, 0.5 * MASS * Math.pow(LENGTH * omega, 2));
+          let em = ek + ep;
+          if (em > INITIAL_TOTAL_ENERGY) {
+            em = INITIAL_TOTAL_ENERGY;
+          }
+          heatEnergy = Math.max(0, INITIAL_TOTAL_ENERGY - em);
+          return { ek, ep, em, q: heatEnergy, et: em + heatEnergy };
+        }
+      }
+
+      function stepBall(dt) {
+        const subSteps = 8;
+        const h = dt / subSteps;
+        const restitution = frictionOn ? 0.84 : 1.0;
+
+        for (let i = 0; i < subSteps; i++) {
+          ballV -= GRAVITY * h;
+          ballY += ballV * h;
+
+          if (ballY <= 0) {
+            ballY = 0;
+            if (ballV < 0) {
+              ballV = -ballV * restitution;
+              if (Math.abs(ballV) < 0.05) {
+                ballV = 0;
+              }
+            }
+          }
+        }
+
+        const ep = Math.max(0, MASS * GRAVITY * ballY);
+        let ek = Math.max(0, 0.5 * MASS * ballV * ballV);
+
+        if (!frictionOn) {
+          ek = Math.max(0, INITIAL_TOTAL_ENERGY - ep);
+          return { ek, ep, em: ek + ep, q: 0, et: INITIAL_TOTAL_ENERGY };
+        } else {
+          let em = ek + ep;
+          if (em > INITIAL_TOTAL_ENERGY) em = INITIAL_TOTAL_ENERGY;
+          heatEnergy = Math.max(0, INITIAL_TOTAL_ENERGY - em);
+          return { ek, ep, em, q: heatEnergy, et: em + heatEnergy };
+        }
+      }
+
+      function updateExplanation(ek, ep, q) {
+        if (scenario === "salincak" || scenario === "sarkac") {
+          const name = scenario === "salincak" ? "Salıncak" : "Sarkaç";
+          const absAngleDeg = Math.abs((theta * 180) / Math.PI);
+
+          if (absAngleDeg > INIT_ANGLE_DEG - 4) {
+            explanationText.textContent = `${name} en yüksek noktada; hızı azaldı, çekim potansiyel enerjisi en büyük değerine ulaştı.`;
+          } else if (absAngleDeg < 6) {
+            explanationText.textContent = `${name} en alt noktadan geçiyor; çekim potansiyel enerjisi kinetik enerjiye dönüştü.`;
+          } else if (Math.abs(omega) > 0 && theta * omega < 0) {
+            explanationText.textContent = `${name} aşağı inerken yüksekliği azalıyor, çekim potansiyel enerjisi kinetik enerjiye dönüşüyor.`;
+          } else {
+            explanationText.textContent = `${name} yukarı çıkarken yüksekliği artıyor, kinetik enerjisi çekim potansiyel enerjisine dönüşüyor.`;
+          }
+
+          if (frictionOn && q > 0.2) {
+            explanationText.textContent += " Sürtünme nedeniyle mekanik enerjinin bir kısmı ısıya dönüşüyor.";
+          }
+        } else {
+          if (ballY <= 0.02) {
+            explanationText.textContent = "Top yere değdiği anda yüksekliği sıfırdır; enerjisi ağırlıklı olarak kinetik enerjidir.";
+          } else if (ballV < -0.2) {
+            explanationText.textContent = "Top aşağı düşerken potansiyel enerjisi azalıyor, kinetik enerjisi artıyor.";
+          } else if (ballV > 0.2) {
+            explanationText.textContent = "Top yukarı çıkarken kinetik enerjisi azalıyor, çekim potansiyel enerjisi artıyor.";
+          } else {
+            explanationText.textContent = "Top en yüksek noktada anlık duruyor; çekim potansiyel enerjisi en yüksek değerdedir.";
+          }
+
+          if (frictionOn && q > 0.2) {
+            explanationText.textContent += " Sürtünme ve çarpışma kayıpları nedeniyle enerji ısıya dönüşüyor (ses ihmal edildi).";
+          }
+        }
+      }
+
+      function updateUI(ek, ep, q, et) {
+        const em = ek + ep;
+        const maxRef = Math.max(INITIAL_TOTAL_ENERGY, 1);
+
+        valEk.textContent = `${ek.toFixed(1)} J`;
+        valEp.textContent = `${ep.toFixed(1)} J`;
+        valEm.textContent = `${em.toFixed(1)} J`;
+        valQ.textContent  = `${q.toFixed(1)} J`;
+        valEt.textContent = `${et.toFixed(1)} J`;
+        totalConstLabel.textContent = `${INITIAL_TOTAL_ENERGY.toFixed(1)} J`;
+
+        barEk.style.width = `${Math.min(100, (ek / maxRef) * 100)}%`;
+        barEp.style.width = `${Math.min(100, (ep / maxRef) * 100)}%`;
+        barEm.style.width = `${Math.min(100, (em / maxRef) * 100)}%`;
+        barQ.style.width  = `${Math.min(100, (q  / maxRef) * 100)}%`;
+        barEt.style.width = `${Math.min(100, (et / maxRef) * 100)}%`;
+
+        updateExplanation(ek, ep, q);
+      }
+
+      function drawScene() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Yer çizgisi
+        const groundY = 340;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(canvas.width, groundY);
+        ctx.stroke();
+
+        // Referans yatay çizgi (en alt nokta seviyesi)
+        const pivotX = canvas.width / 2;
+        const pivotY = 55;
+        const pxLength = 215;
+
+        if (scenario === "salincak" || scenario === "sarkac") {
+          const lowestY = pivotY + pxLength;
+
+          // En alt nokta referans çizgisi
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(70, lowestY);
+          ctx.lineTo(canvas.width - 70, lowestY);
+          ctx.stroke();
+          ctx.restore();
+
+          // Üst askı direği / desteği
+          ctx.fillStyle = "#475569";
+          ctx.fillRect(pivotX - 45, pivotY - 12, 90, 12);
+
+          const bobX = pivotX + pxLength * Math.sin(theta);
+          const bobY = pivotY + pxLength * Math.cos(theta);
+
+          // İp / zincir
+          ctx.strokeStyle = scenario === "salincak" ? "#334155" : "#475569";
+          ctx.lineWidth = scenario === "salincak" ? 3 : 2.5;
+          ctx.beginPath();
+          ctx.moveTo(pivotX, pivotY);
+          ctx.lineTo(bobX, bobY);
+          ctx.stroke();
+
+          // Yükseklik farkı (h) gösterimi
+          const currentHeightM = LENGTH * (1 - Math.cos(theta));
+          if (currentHeightM > 0.04) {
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = "#10b981";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(bobX, bobY);
+            ctx.lineTo(bobX, lowestY);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = "#059669";
+            ctx.font = "600 12px Segoe UI, sans-serif";
+            ctx.fillText(`h = ${currentHeightM.toFixed(2)} m`, bobX + 10, (bobY + lowestY) / 2);
+          }
+
+          if (scenario === "salincak") {
+            // Salıncak oturma tahtası ve basit figür
+            ctx.save();
+            ctx.translate(bobX, bobY);
+            ctx.rotate(-theta);
+
+            // Oturak
+            ctx.fillStyle = "#92400e";
+            ctx.fillRect(-26, -4, 52, 8);
+
+            // Basit çocuk silüeti
+            ctx.strokeStyle = "#1e293b";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, -4);
+            ctx.lineTo(0, -32); // gövde
+            ctx.moveTo(0, -24);
+            ctx.lineTo(14, -42); // kol
+            ctx.moveTo(0, -4);
+            ctx.lineTo(16, 4); // bacak
+            ctx.stroke();
+
+            ctx.fillStyle = "#2563eb";
+            ctx.beginPath();
+            ctx.arc(0, -41, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            // Sarkaç küresi
+            const grad = ctx.createRadialGradient(bobX - 5, bobY - 5, 3, bobX, bobY, 20);
+            grad.addColorStop(0, "#60a5fa");
+            grad.addColorStop(1, "#1d4ed8");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(bobX, bobY, 19, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#1e3a8a";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        } else {
+          // Zıplayan Top görünümü
+          const radius = 18;
+          const maxPxHeight = 220;
+          const currentCenterY = groundY - radius - (ballY / BALL_H0) * maxPxHeight;
+
+          // Başlangıç yüksekliği çizgisi
+          const startYLine = groundY - radius - maxPxHeight;
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = "#94a3b8";
+          ctx.beginPath();
+          ctx.moveTo(110, startYLine);
+          ctx.lineTo(canvas.width - 110, startYLine);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "600 12px Segoe UI, sans-serif";
+          ctx.fillText("Başlangıç: 1.00 m", 116, startYLine - 6);
+          ctx.fillStyle = "#059669";
+          ctx.fillText(`Yükseklik: ${ballY.toFixed(2)} m`, pivotX + 28, currentCenterY + 4);
+
+          const grad = ctx.createRadialGradient(pivotX - 5, currentCenterY - 5, 3, pivotX, currentCenterY, radius);
+          grad.addColorStop(0, "#fb923c");
+          grad.addColorStop(1, "#ea580c");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pivotX, currentCenterY, radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#9a3412";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+
+      function animate(timestamp) {
+        if (lastTimestamp === null) {
+          lastTimestamp = timestamp;
+        }
+        const rawDt = (timestamp - lastTimestamp) / 1000;
+        lastTimestamp = timestamp;
+        const dt = Math.min(rawDt, 0.05);
+
+        if (isRunning) {
+          let state;
+          if (scenario === "salincak" || scenario === "sarkac") {
+            state = stepPendulum(dt);
+          } else {
+            state = stepBall(dt);
+          }
+          updateUI(state.ek, state.ep, state.q, state.et);
+        }
+
+        drawScene();
+        requestAnimationFrame(animate);
+      }
+
+      togglePlayBtn.addEventListener("click", () => {
+        isRunning = !isRunning;
+        if (isRunning) {
+          togglePlayBtn.textContent = "Durdur";
+          stateTag.textContent = "Çalışıyor";
+          stateTag.style.background = "#dcfce7";
+          stateTag.style.color = "#166534";
+          lastTimestamp = performance.now();
+        } else {
+          togglePlayBtn.textContent = "Başlat";
+          stateTag.textContent = "Durduruldu";
+          stateTag.style.background = "#e0e7ff";
+          stateTag.style.color = "#1e40af";
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        resetSimulation();
+        drawScene();
+      });
+
+      frictionToggle.addEventListener("change", () => {
+        setFrictionUI();
+        if (!isRunning) {
+          const ep =
+            scenario === "ziplayan_top"
+              ? MASS * GRAVITY * ballY
+              : MASS * GRAVITY * LENGTH * (1 - Math.cos(theta));
+          const ek = Math.max(0, INITIAL_TOTAL_ENERGY - ep - heatEnergy);
+          updateUI(ek, ep, heatEnergy, ek + ep + heatEnergy);
+        }
+      });
+
+      scenarioSelect.addEventListener("change", (e) => {
+        scenario = e.target.value;
+        updateScenarioLabels();
+        resetSimulation();
+        drawScene();
+      });
+
+      // İlk yükleme
+      updateScenarioLabels();
+      setFrictionUI();
+      resetSimulation();
+      drawScene();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
