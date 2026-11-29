@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enerji Dönüşüm Macerası - U Rampası</title>
+<style>
+:root{--ink:#17324d;--blue:#2878b8;--teal:#159b8a;--orange:#e68a2e;--red:#d95b55;--paper:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eaf5ff,#f9fbff);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:22px}
+header{text-align:center;margin-bottom:18px}
+h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}
+.subtitle{color:#49657d;margin:0}
+.panel{background:white;border:1px solid #d8e5f0;border-radius:18px;padding:18px;box-shadow:0 8px 25px #17324d12;margin-bottom:16px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:linear-gradient(#dff3ff 0%,#f7fbff 75%,#e7f3e8 75%)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8f0f7;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #f0b34f;outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:8px;background:#fff4e8;padding:10px 12px;border-radius:10px;font-weight:bold}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--orange)}
+h2{font-size:20px;margin:0 0 14px}
+.energy-row{margin:13px 0}
+.energy-head{display:flex;justify-content:space-between;gap:8px;font-weight:bold;font-size:14px;margin-bottom:6px}
+.track{height:15px;background:#edf2f7;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0%;border-radius:99px;transition:width .08s linear}
+.kinetic{background:var(--blue)}.potential{background:var(--teal)}.heat{background:var(--orange)}.mechanical{background:#8065bd}.total{background:#43576a}
+.note{background:#eef7ff;border-left:4px solid var(--blue);padding:13px;border-radius:8px;line-height:1.5;min-height:68px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:#f4f8fc;padding:10px;border-radius:10px}
+.stat small{display:block;color:#60778b;margin-bottom:4px}
+.stat strong{font-size:19px}
+.explain{line-height:1.55;color:#38546c}
+footer{text-align:center;color:#60778b;font-size:12px;padding:6px}
+@media(max-width:760px){main{padding:12px}.game-layout{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🎢 Enerji Dönüşüm Macerası</h1>
+<p class="subtitle">7. Sınıf Fen Bilimleri · U Rampasında Enerji Dönüşümleri</p>
+</header>
+
+<section class="panel">
+<div class="game-layout">
+<div>
+<canvas id="scene" width="720" height="390" aria-label="U rampasında hareket eden kaykaycı animasyonu"></canvas>
+<div class="controls">
+<button id="start">▶ Başlat</button>
+<button id="pause" class="secondary">⏸ Durdur</button>
+<button id="reset" class="secondary">↻ Sıfırla</button>
+<label class="toggle"><input id="friction" type="checkbox"> Sürtünme açık</label>
+</div>
+</div>
+<div>
+<h2>⚡ Enerji Göstergeleri</h2>
+<div class="energy-row"><div class="energy-head"><span>Kinetik enerji</span><span id="kVal">0 J</span></div><div class="track"><div id="kBar" class="fill kinetic"></div></div></div>
+<div class="energy-row"><div class="energy-head"><span>Çekim potansiyel enerjisi</span><span id="pVal">0 J</span></div><div class="track"><div id="pBar" class="fill potential"></div></div></div>
+<div class="energy-row"><div class="energy-head"><span>Mekanik enerji</span><span id="mVal">0 J</span></div><div class="track"><div id="mBar" class="fill mechanical"></div></div></div>
+<div class="energy-row"><div class="energy-head"><span>Isıya dönüşen enerji</span><span id="hVal">0 J</span></div><div class="track"><div id="hBar" class="fill heat"></div></div></div>
+<div class="energy-row"><div class="energy-head"><span>Toplam enerji</span><span id="tVal">100 J</span></div><div class="track"><div id="tBar" class="fill total"></div></div></div>
+<div class="stats">
+<div class="stat"><small>Kaykaycının konumu</small><strong id="position">Sol tepe</strong></div>
+<div class="stat"><small>Hareket durumu</small><strong id="motion">Hazır</strong></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>💬 Enerji dedektifi</h2>
+<div id="explanation" class="note" aria-live="polite">Başlat düğmesine bas. Kaykaycının rampada hareket ederken enerji türlerinin nasıl değiştiğini izle!</div>
+<p class="explain"><b>Hatırla:</b> Kinetik enerji hareket enerjisidir. Çekim potansiyel enerjisi cismin yüksekliğine bağlıdır. Mekanik enerji, kinetik ve potansiyel enerjinin toplamıdır. Sürtünme, mekanik enerjinin bir bölümünü ısıya dönüştürür.</p>
+</section>
+<footer>Bu oyun basitleştirilmiş bir U rampası simülasyonudur. Dışarıdan enerji verilmez; ses ve hava direnci hesaba katılmamıştır.</footer>
+</main>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const TOTAL=100, MAX=100;
+let x=-1, direction=1, heat=0, running=false, last=0, raf=0, speed=0, phase=0;
+const friction=$('friction');
+function heightAt(q){return 0.86*q*q;}
+function energies(){
+  const p=TOTAL*heightAt(x);
+  const m=TOTAL-heat;
+  const k=Math.max(0,m-p);
+  return {k,p,m,h:heat,t:k+p+heat};
+}
+function updateUI(){
+  const e=energies();
+  const vals=[['k',e.k],['p',e.p],['m',e.m],['h',e.h],['t',e.t]];
+  vals.forEach(([id,v])=>{$(id+'Val').textContent=v.toFixed(1)+' J';$(id+'Bar').style.width=Math.max(0,Math.min(100,v/MAX))+'%'});
+  $('position').textContent=x<-.65?'Sol tepe':x>.65?'Sağ tepe':Math.abs(x)<.18?'En alt nokta':'Rampada';
+  $('motion').textContent=running?'Hareket ediyor':(speed===0?'Hazır':'Duraklatıldı');
+  let msg;
+  if(heat>0.5 && Math.abs(x)<.25) msg='Sürtünme nedeniyle mekanik enerjinin bir bölümü ısıya dönüştü. Isı enerjisi arttı.';
+  else if(Math.abs(x)<.18) msg='Kaykaycı en alt noktaya yakın: çekim potansiyel enerjisi azalırken kinetik enerji artar.';
+  else if(Math.abs(x)>.75) msg='Kaykaycı rampanın yüksek bölümünde: çekim potansiyel enerjisi fazladır, kinetik enerjisi azdır.';
+  else if(x*direction>0) msg='Kaykaycı aşağı inerken hızlanıyor. Çekim potansiyel enerjisi kinetik enerjiye dönüşüyor.';
+  else msg='Kaykaycı yukarı çıkarken yavaşlıyor. Kinetik enerji çekim potansiyel enerjisine dönüşüyor.';
+  if(!running && speed===0) msg='Başlat düğmesine bas. Sürtünmeyi açıp kapatarak iki denemeyi karşılaştırabilirsin.';
+  $('explanation').textContent=msg;
+}
+function draw(){
+  ctx.clearRect(0,0,720,390);
+  // ground and ramp
+  ctx.fillStyle='#d8ead8';ctx.fillRect(0,300,720,90);
+  ctx.beginPath();
+  for(let i=0;i<=100;i++){let q=-1+2*i/100;let px=75+(q+1)*285;let py=75+heightAt(q)*215;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}
+  ctx.lineWidth=18;ctx.strokeStyle='#607d91';ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+  ctx.lineWidth=5;ctx.strokeStyle='#b8d0df';ctx.stroke();
+  // labels
+  ctx.fillStyle='#294c65';ctx.font='bold 16px Arial';ctx.fillText('U RAMPASI',285,34);
+  ctx.font='14px Arial';ctx.fillText('Başlangıç',55,285);ctx.fillText('Karşı taraf',590,285);
+  // kart
+  const px=75+(x+1)*285, py=75+heightAt(x)*215;
+  ctx.save();ctx.translate(px,py-24);
+  ctx.rotate(Math.atan(0.86*2*x*215/285)*direction);
+  ctx.fillStyle='#f4a340';ctx.beginPath();ctx.roundRect(-20,-9,40,15,7);ctx.fill();
+  ctx.fillStyle='#253f55';ctx.beginPath();ctx.arc(-9,-11,8,0,Math.PI*2);ctx.arc(10,-11,8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd7b0';ctx.beginPath();ctx.arc(0,-27,9,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  // energy sparkles when friction is on
+  if(friction.checked && heat>0.2){
+    ctx.fillStyle='#e68a2e';ctx.font='bold 18px Arial';ctx.fillText('✦',px+24,py-45);ctx.fillText('✧',px-30,py-48);
+  }
+}
+function frame(ts){
+  if(!running)return;
+  if(!last)last=ts;
+  const dt=Math.min((ts-last)/1000,0.035);last=ts;
+  // A smooth back-and-forth path; energy is partitioned from a fixed initial budget.
+  // Friction removes a small, distance-related amount from mechanical energy.
+  const oldX=x;
+  phase += 1.55*dt;
+  const mechanicalBefore = TOTAL-heat;
+  const amplitudeBefore = Math.min(1,Math.sqrt(mechanicalBefore/(TOTAL*0.86)));
+  x = -amplitudeBefore*Math.cos(phase);
+  const distance=Math.abs(x-oldX);
+  if(friction.checked) heat=Math.min(TOTAL,heat+distance*9.0);
+  const mechanicalNow = TOTAL-heat;
+  const amplitudeNow = Math.min(1,Math.sqrt(mechanicalNow/(TOTAL*0.86)));
+  x = -amplitudeNow*Math.cos(phase);
+  direction = x>=oldX ? 1 : -1;
+  const e=energies();
+  speed=e.k>0?Math.sqrt(e.k/50):0;
+  draw();updateUI();
+  if(heat>=TOTAL-0.01){running=false;speed=0;updateUI();return}
+  raf=requestAnimationFrame(frame);
+}
+function start(){if(running)return;running=true;last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);updateUI()}
+function pause(){running=false;cancelAnimationFrame(raf);updateUI()}
+function reset(){pause();x=-1;direction=1;heat=0;speed=0;last=0;phase=0;draw();updateUI()}
+$('start').addEventListener('click',start);
+$('pause').addEventListener('click',pause);
+$('reset').addEventListener('click',reset);
+friction.addEventListener('change',()=>{draw();updateUI()});
+draw();updateUI();
+</script>
+</body>
+</html>
