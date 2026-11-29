@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7. Sınıf Fen Bilimleri - Sarkaçta Enerji Dönüşümleri</title>
+    <title>Engin Batu Çinan • 7. Sınıf Sarkaç Enerji Simülasyonu</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -68,28 +68,6 @@
             transition: height 0.04s linear;
         }
         /* Kupa kazanma animasyonları */
-        @keyframes trophyPopIn {
-            0% {
-                opacity: 0;
-                transform: translateY(-22px) scale(0.85);
-            }
-            65% {
-                opacity: 1;
-                transform: translateY(4px) scale(1.03);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        @keyframes trophyFloat {
-            0%, 100% {
-                transform: translateY(0px) rotate(-3deg) scale(1);
-            }
-            50% {
-                transform: translateY(-7px) rotate(3deg) scale(1.08);
-            }
-        }
         @keyframes platinumShimmer {
             0% {
                 background-position: 0% 50%;
@@ -110,12 +88,6 @@
                 transform: translateY(115px) rotate(320deg) scale(1.1);
                 opacity: 0;
             }
-        }
-        .trophy-toast-enter {
-            animation: trophyPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .trophy-icon-float {
-            animation: trophyFloat 1.5s ease-in-out infinite;
         }
         .platinum-celebration-bg {
             background: linear-gradient(125deg, rgba(8, 145, 178, 0.35), rgba(168, 85, 247, 0.35), rgba(250, 204, 21, 0.35), rgba(56, 189, 248, 0.35));
@@ -197,6 +169,17 @@
                 <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/20 shrink-0">
                     <!-- Sarkaç İkonu -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="3" x2="20" y2="3"></line>
+                        <line x1="12" y1="3" x2="17" y2="15"></line>
+                        <circle cx="17" cy="17" r="3"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Sarkaçta Enerji Dönüşümleri</h1>
+                    <p class="muted-label text-xs text-slate-500">Engin Batu Çinan • 7. Sınıf Fen Bilimleri</p>
+                </div>
+            </div>
+
             <!-- Sabit Fizik Parametreleri, Kupalar ve Gece Modu Düğmesi -->
             <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold">
                 <span class="param-pill px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">Kütle (m) = <strong class="param-strong text-slate-900">2.0 kg</strong></span>
@@ -218,13 +201,13 @@
                 </button>
 
                 <!-- Gece Modu Aç/Kapat Düğmesi -->
-                <button id="nightModeBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-sm bg-slate-900 text-white hover:bg-slate-800 border border-slate-700 shadow-sm transition-all cursor-pointer">
-                    <!-- Ay İkonu (Gündüz modundayken görünür) -->
-                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <button id="nightModeBtn" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-sm bg-slate-900 text-white hover:bg-slate-800 border border-slate-700 shadow-sm transition-all cursor-pointer">
+                    <!-- Ay İkonu -->
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
                     </svg>
-                    <!-- Güneş İkonu (Gece modundayken görünür) -->
-                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Güneş İkonu -->
+                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="4"></circle>
                         <path d="M12 2v2"></path>
                         <path d="M12 20v2"></path>
@@ -235,7 +218,7 @@
                         <path d="m6.34 17.66-1.41 1.41"></path>
                         <path d="m19.07 4.93-1.41 1.41"></path>
                     </svg>
-                    <span id="nightModeLabel">Gece Modu</span>
+                    <span id="nightModeLabel">Gündüz Modu</span>
                 </button>
             </div>
         </div>
@@ -307,7 +290,7 @@
                             </button>
 
                             <!-- Ayrı Durdur Düğmesi -->
-                            <button id="stopBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-sm sm:text-base text-white bg-rose-600 hover:bg-rose-700 active:scale-[0.98] shadow-md shadow-rose-600/20 transition-all cursor-pointer" title="Simülasyonu anında durdurur ve görev durdurma koşulunu kontrol eder">
+                            <button id="stopBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-sm sm:text-base text-white bg-rose-600 hover:bg-rose-700 active:scale-[0.98] shadow-md shadow-rose-600/20 transition-all cursor-pointer" title="Simülasyonu anında durdurur">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                     <rect x="5" y="5" width="14" height="14" rx="2"></rect>
                                 </svg>
@@ -336,7 +319,7 @@
                         </div>
                     </div>
 
-                    <!-- Alt Satır: Başlangıç Yüksekliği / Açısı Ayarı (Tekrarlanabilir Deney İçin) -->
+                    <!-- Alt Satır: Başlangıç Yüksekliği / Açısı Ayarı -->
                     <div class="divider-top pt-3 border-t border-slate-100">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                             <label for="initialHeightSlider" class="strong-label text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
@@ -378,7 +361,6 @@
                             <div class="flex flex-col items-center">
                                 <div id="valEk" class="text-xs sm:text-sm font-extrabold text-sky-600 tabular-nums mb-1.5 h-5 flex items-center">0.00 J</div>
                                 <div class="bar-track w-full max-w-[44px] h-52 sm:h-60 bg-slate-200/80 rounded-xl p-1 flex flex-col justify-end relative overflow-hidden border border-slate-300/60">
-                                    <!-- Kılavuz çizgileri -->
                                     <div class="bar-grid-line absolute inset-x-0 top-1/4 border-t border-dashed border-slate-300 pointer-events-none"></div>
                                     <div class="bar-grid-line absolute inset-x-0 top-2/4 border-t border-dashed border-slate-300 pointer-events-none"></div>
                                     <div class="bar-grid-line absolute inset-x-0 top-3/4 border-t border-dashed border-slate-300 pointer-events-none"></div>
@@ -435,7 +417,7 @@
                                 </div>
                             </div>
 
-                            <!-- 5. Toplam Enerji (E_toplam) -->
+                            <!-- 5. Toplam Enerji (E_toplam = Ek + Ep + E_ısı) -->
                             <div class="flex flex-col items-center">
                                 <div id="valEtotal" class="text-xs sm:text-sm font-extrabold text-amber-500 tabular-nums mb-1.5 h-5 flex items-center">12.00 J</div>
                                 <div class="bar-track w-full max-w-[44px] h-52 sm:h-60 bg-slate-200/80 rounded-xl p-1 flex flex-col justify-end relative overflow-hidden border border-amber-400/80">
@@ -446,7 +428,7 @@
                                 </div>
                                 <div class="mt-2 text-center">
                                     <div class="bar-title text-xs font-extrabold text-slate-800 leading-tight">Toplam</div>
-                                    <div class="text-[10px] font-semibold text-amber-500">(Sabit)</div>
+                                    <div class="text-[10px] font-semibold text-amber-500">(E<sub>k</sub>+E<sub>p</sub>+E<sub>ısı</sub>)</div>
                                 </div>
                             </div>
 
@@ -474,7 +456,7 @@
                             <div>• <strong class="text-emerald-500">E<sub>p</sub></strong> = m · g · h</div>
                             <div>• <strong class="text-sky-500">E<sub>k</sub></strong> = ½ · m · v²</div>
                             <div>• <strong class="text-indigo-500">E<sub>mekanik</sub></strong> = E<sub>k</sub> + E<sub>p</sub></div>
-                            <div>• <strong class="text-amber-500">E<sub>toplam</sub></strong> = E<sub>mekanik</sub> + E<sub>ısı</sub></div>
+                            <div>• <strong class="text-amber-500">E<sub>toplam</sub></strong> = E<sub>k</sub> + E<sub>p</sub> + E<sub>ısı</sub></div>
                         </div>
                     </div>
                 </div>
@@ -636,11 +618,7 @@
     <script>
         /**
          * 7. Sınıf Fen Bilimleri - Basit Sarkaç Enerji Dönüşümleri Simülasyonu
-         * Fizik Modeli:
-         * - Kapalı sistem (dış kuvvet/itme yok)
-         * - Yerçekimi ivmesi g = 10 m/s², Kütle m = 2.0 kg, İp uzunluğu L = 2.0 m
-         * - h = 0 referansı sarkacın en alt denge noktasıdır: h = L * (1 - cos(theta))
-         * - Enerji korunumu garantili numerik entegrasyon (RK4 + Enerji projeksiyonu / Sönümleme)
+         * Hazırlayan: Engin Batu Çinan
          */
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -794,7 +772,6 @@
                     correctIndex: 1, // B
                     explanation: 'Çekim potansiyel enerjisi yükseklikle doğru orantılıdır; yükseklik arttıkça potansiyel enerji artar.'
                 },
-
                 {
                     id: 6, tier: 'silver', tierName: 'Gümüş Kupa', emoji: '🥈',
                     title: 'Sürtünme (hava direnci) açıkken sarkaç hareket ettirilirse mekanik enerjideki azalma nereye dönüşür?',
@@ -860,7 +837,6 @@
                     correctIndex: 2, // C
                     explanation: 'Mekanik enerji azaldığından ulaşabileceği maksimum yükseklik (potansiyel enerji) her salınımda bir miktar azalır.'
                 },
-
                 {
                     id: 11, tier: 'gold', tierName: 'Altın Kupa', emoji: '🥇',
                     title: 'Sürtünme açıkken sarkaç durduğunda toplam enerji (E_mekanik + E_ısı) ilk duruma göre nasıldır?',
@@ -929,7 +905,6 @@
             ];
 
             // --- Simülasyon Durum Değişkenleri ---
-            // Oyun ilk açıldığında Gece Modu aktif başlar
             let isDarkMode = true;
             let isRunning = false;
             let hasStartedOnce = false;
@@ -960,6 +935,8 @@
                 const ep = MASS * GRAVITY * h;
                 const ek = 0.5 * MASS * v * v;
                 const em = ek + ep;
+                // Toplam enerji kinetik, çekim potansiyel ve birikmiş ısı enerjisinin gerçek toplamıdır
+                const eTotalReal = ek + ep + heatEnergy;
                 const angleDeg = Math.abs((theta * 180) / Math.PI);
 
                 return {
@@ -969,7 +946,7 @@
                     ek,
                     em,
                     eHeat: heatEnergy,
-                    eTotal: totalEnergy,
+                    eTotal: eTotalReal,
                     angleDeg
                 };
             }
@@ -989,13 +966,8 @@
                     heatEnergy = 0.0;
                     trailPoints = [];
 
-                    const maxEp = MASS * GRAVITY * parseFloat(initialHeightSlider.max || 1.40);
                     sliderValueDisplay.textContent = `h₀ = ${initialHeight.toFixed(2)} m (Başlangıç Ep = ${totalEnergy.toFixed(2)} J)`;
                     initialRefText.textContent = `h₀ = ${initialHeight.toFixed(2)} m | v₀ = 0 m/s`;
-
-                    if (maxEp <= 0) {
-                        throw new Error('Geçersiz maksimum potansiyel enerji değeri.');
-                    }
 
                     updateUI(false, false, true);
                 } catch (err) {
@@ -1109,7 +1081,6 @@
             }
 
             function evaluateMissions(extraState = {}) {
-                // Sorulu görev sisteminde görevler soruların doğru yanıtlanması veya görev testi ile tamamlanır.
                 if (extraState.justStopped || extraState.justReset) {
                     checkAndAwardPlatinum();
                 }
@@ -1406,7 +1377,7 @@
                     : 'text-xs sm:text-sm font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 self-start sm:self-auto';
 
                 updateUI(false, false, true);
-                renderTrophiesModalContent();
+                renderMissionUI();
             }
 
             // --- Arayüz ve Enerji Çubuklarını Güncelleme ---
@@ -1470,8 +1441,12 @@
                     frictionBadge.className = isDarkMode
                         ? 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition-colors'
                         : 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 transition-colors';
-                    frictionSubText.textContent = 'Kapalı: Enerji kaybı yok';
-                    observationNote.innerHTML = '<strong>Sürtünme Kapalı:</strong> Kinetik enerji (E<sub>k</sub>) ve çekim potansiyel enerjisi (E<sub>p</sub>) birbirine dönüşür; ancak <strong>Mekanik Enerji (E<sub>k</sub> + E<sub>p</sub>)</strong> ve <strong>Toplam Enerji</strong> her noktada sabit kalır.';
+                    frictionSubText.textContent = heatEnergy > 0.001
+                        ? 'Kapalı: Yeni ısı oluşumu durdu (önceki ısı korundu)'
+                        : 'Kapalı: Enerji kaybı yok';
+                    observationNote.innerHTML = heatEnergy > 0.001
+                        ? '<strong>Sürtünme Kapatıldı:</strong> Daha önce ısıya dönüşen enerji (<strong>E<sub>ısı</sub></strong>) korundu ve yeni ısı oluşumu durdu. <strong>Toplam Enerji</strong> ise E<sub>k</sub> + E<sub>p</sub> + E<sub>ısı</sub> gerçek toplamını göstermeye devam eder.'
+                        : '<strong>Sürtünme Kapalı:</strong> Kinetik enerji (E<sub>k</sub>) ve çekim potansiyel enerjisi (E<sub>p</sub>) birbirine dönüşür; ancak <strong>Mekanik Enerji (E<sub>k</sub> + E<sub>p</sub>)</strong> ve <strong>Toplam Enerji</strong> her noktada sabit kalır.';
                 }
 
                 drawPendulum();
@@ -1481,7 +1456,7 @@
                 }
             }
 
-            // --- Fizik Adımı (RK4 + Enerji Korunumu) ---
+            // --- Fizik Adımı (RK4 + Birikmiş Isı Korumalı Enerji Modeli) ---
             function stepPhysics(dt) {
                 const clampedDt = Math.min(dt, 0.033);
                 const subSteps = 4;
@@ -1507,20 +1482,23 @@
 
                     const currentH = Math.max(0, LENGTH * (1 - Math.cos(theta)));
                     const currentEp = MASS * GRAVITY * currentH;
-                    const maxAllowedEk = Math.max(0, totalEnergy - currentEp - (frictionEnabled ? heatEnergy : 0));
+                    const availableMechEnergy = Math.max(0, totalEnergy - heatEnergy);
                     const currentEk = 0.5 * MASS * Math.pow(LENGTH * omega, 2);
 
                     if (!frictionEnabled) {
-                        heatEnergy = 0.0;
-                        if (currentEk > maxAllowedEk) {
-                            const correctedV = Math.sqrt((2 * maxAllowedEk) / MASS) / LENGTH;
-                            omega = Math.sign(omega || 1) * correctedV;
+                        // Sürtünme kapalıyken birikmiş ısı enerjisi (heatEnergy) korunur, yeni ısı oluşmaz
+                        // Kalan mekanik enerji (totalEnergy - heatEnergy) tamamen Ek + Ep olarak korunur
+                        const targetEk = Math.max(0, availableMechEnergy - currentEp);
+                        if (Math.abs(omega) > 1e-6 || targetEk > 1e-6) {
+                            const correctedSpeed = Math.sqrt((2 * targetEk) / MASS);
+                            const sign = omega !== 0 ? Math.sign(omega) : (theta >= 0 ? -1 : 1);
+                            omega = sign * (correctedSpeed / LENGTH);
                         }
-                        mechanicalEnergy = totalEnergy;
+                        mechanicalEnergy = availableMechEnergy;
                     } else {
                         const rawMech = currentEk + currentEp;
-                        if (rawMech > totalEnergy - heatEnergy) {
-                            const excess = rawMech - (totalEnergy - heatEnergy);
+                        if (rawMech > availableMechEnergy) {
+                            const excess = rawMech - availableMechEnergy;
                             const reducedEk = Math.max(0, currentEk - excess);
                             const correctedV = Math.sqrt((2 * reducedEk) / MASS) / LENGTH;
                             omega = Math.sign(omega || 1) * correctedV;
@@ -1720,10 +1698,7 @@
 
             frictionToggle.addEventListener('click', () => {
                 frictionEnabled = !frictionEnabled;
-                if (!frictionEnabled) {
-                    heatEnergy = 0.0;
-                    mechanicalEnergy = totalEnergy;
-                }
+                // Sürtünme kapatıldığında daha önce biriken ısı enerjisi sıfırlanmaz, korunur; yalnızca yeni ısı oluşumu durur.
                 updateUI(false, false, false);
             });
 
