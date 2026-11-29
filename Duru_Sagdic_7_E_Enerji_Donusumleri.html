@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kay Kay Parkı - Enerjinin Peşinde</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10152f;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:22px 10px;
+ background:linear-gradient(120deg,#123b64,#246c9e,#16a69b);
+}
+header h1{margin:0;font-size:29px}
+header p{margin:8px 0}
+main{max-width:1000px;margin:auto;padding:12px}
+.panel{
+ background:#20294b;border:1px solid #46527d;
+ border-radius:18px;padding:16px;margin:13px 0;
+ box-shadow:0 5px 16px #0004;
+}
+h2{color:#ffdc79;margin-top:0}
+canvas{
+ width:100%;display:block;border-radius:14px;
+ background:#9cddff;
+}
+button{
+ border:0;border-radius:11px;padding:12px 16px;
+ margin:4px;font-weight:bold;font-size:14px;
+ color:white;cursor:pointer;
+}
+.start{background:#169d65}
+.pause{background:#d99525}
+.reset{background:#d94e61}
+.compare{background:#8158d8}
+.switch{display:inline-flex;align-items:center;gap:8px;margin:12px}
+.switch input{width:20px;height:20px;accent-color:#ff9c40}
+.status{color:#ffdf78;font-weight:bold;min-height:20px}
+.energy{margin:16px 0}
+.energy-title{
+ display:flex;justify-content:space-between;
+ gap:5px;font-size:14px;margin-bottom:6px
+}
+.bar-bg{
+ height:19px;background:#10152f;
+ border-radius:20px;overflow:hidden
+}
+.bar{height:100%;width:0%;border-radius:20px;transition:width .1s}
+.kinetic{background:#ffad32}
+.potential{background:#329cff}
+.mechanical{background:#b878ff}
+.heat{background:#ff604d}
+.total{background:#39d99a}
+#explanation{
+ background:#34365b;border-left:5px solid #ffcf55;
+ border-radius:12px;padding:14px;line-height:1.5;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#303b65;border-radius:12px;padding:13px;text-align:center}
+.mini strong{display:block;color:#ffdc79;font-size:20px;margin-top:5px}
+.small{font-size:13px;color:#d6dcef;line-height:1.5}
+footer{text-align:center;padding:20px;color:#cbd1eb}
+@media(max-width:550px){
+ header h1{font-size:24px}
+ button{padding:11px;font-size:12px}
+ .panel{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div style="font-size:35px">🛹 🛹 🛹</div>
+ <h1>KAY KAY PARKI</h1>
+ <p>✨ Enerjinin Peşinde! ✨</p>
+ <p>7. Sınıf Fen Bilimleri</p>
+</header>
+
+<main>
+
+<div class="panel">
+<h2>🛹 Büyük Kaykay Rampası</h2>
+<canvas id="game" width="900" height="430"></canvas>
+
+<div style="text-align:center">
+<button class="start" onclick="startGame()">▶ BAŞLAT</button>
+<button class="pause" onclick="pauseGame()">⏸ DURDUR</button>
+<button class="reset" onclick="resetGame()">↻ SIFIRLA</button>
+</div>
+
+<div style="text-align:center">
+<label class="switch">
+<input type="checkbox" id="friction" onchange="resetGame()">
+🔥 Sürtünmeyi Aç
+</label>
+</div>
+
+<div class="status" id="status">
+🛹 Kaykaycı hazır! Başlat düğmesine bas.
+</div>
+</div>
+
+<div class="panel">
+<h2>⚡ Canlı Enerji Göstergeleri</h2>
+
+<div class="energy">
+<div class="energy-title"><b>🟠 Kinetik Enerji</b><span id="kv">0 J</span></div>
+<div class="bar-bg"><div class="bar kinetic" id="kb"></div></div>
+</div>
+
+<div class="energy">
+<div class="energy-title"><b>🔵 Çekim Potansiyel Enerjisi</b><span id="pv">0 J</span></div>
+<div class="bar-bg"><div class="bar potential" id="pb"></div></div>
+</div>
+
+<div class="energy">
+<div class="energy-title"><b>🟣 Mekanik Enerji</b><span id="mv">0 J</span></div>
+<div class="bar-bg"><div class="bar mechanical" id="mb"></div></div>
+</div>
+
+<div class="energy">
+<div class="energy-title"><b>🔥 Isıya Dönüşen Enerji</b><span id="hv">0 J</span></div>
+<div class="bar-bg"><div class="bar heat" id="hb"></div></div>
+</div>
+
+<div class="energy">
+<div class="energy-title"><b>🟢 Toplam Enerji</b><span id="tv">0 J</span></div>
+<div class="bar-bg"><div class="bar total" id="tb"></div></div>
+</div>
+
+<p class="small">Bütün enerji değerleri Joule (J) cinsindendir.</p>
+</div>
+
+<div class="panel">
+<h2>💡 Enerji Dönüşümü</h2>
+<div id="explanation">
+Kaykaycı rampada hareket ettiğinde enerji dönüşümünü gözlemleyebilirsin!
+</div>
+</div>
+
+<div class="panel">
+<h2>🏆 Deney Merkezi</h2>
+<div class="grid">
+<div class="mini">
+Sürtünmesiz Deney
+<strong id="result1">Bekliyor</strong>
+</div>
+<div class="mini">
+Sürtünmeli Deney
+<strong id="result2">Bekliyor</strong>
+</div>
+</div>
+
+<div style="text-align:center;margin-top:12px">
+<button class="compare" onclick="compare()">📊 Deneyleri Karşılaştır</button>
+</div>
+<div id="comparison" class="small" style="margin-top:12px"></div>
+</div>
+
+<div class="panel">
+<h2>📚 Öğrenelim!</h2>
+<p>🟠 Kinetik enerji: Hareket eden kaykaycının enerjisidir.</p>
+<p>🔵 Potansiyel enerji: Kaykaycının yüksekliğinden dolayı sahip olduğu enerjidir.</p>
+<p>🟣 Mekanik enerji: Kinetik ve potansiyel enerjinin toplamıdır.</p>
+<p>🔥 Isı enerjisi: Sürtünme nedeniyle mekanik enerjiden dönüşen enerjidir.</p>
+<p>🟢 Toplam enerji: Mekanik enerji ve ısı enerjisinin toplamıdır.</p>
+<p class="small">Bu basit modelde ses enerjisi ve diğer enerji kayıpları ihmal edilmiştir. Dışarıdan enerji verilmez.</p>
+</div>
+
+</main>
+
+<footer>🛹 KAY KAY PARKI | Fen Bilimleri Projesi</footer>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+const M=50,g=10,L=30;
+const initialSpeed=2;
+const frictionLoss=0.045;
+
+// Rampanın yüksekliği
+function height(p){
+ return 2+12*(1-p)+
+  3*Math.sin(2*Math.PI*p)*Math.sin(Math.PI*p);
+}
+
+const E0=M*g*height(0)+0.5*M*initialSpeed**2;
+
+let p=0,v=initialSpeed,heat=0;
+let running=false,last=0,frame=null;
+let spark=[];
+let results={free:null,friction:null};
+let lastSaved=false;
+
+function energy(){
+ const pe=M*g*height(p);
+ const ke=Math.max(0,E0-pe-heat);
+ return {pe,ke,me:pe+ke,total:pe+ke+heat};
+}
+
+function bar(id,value){
+ document.getElementById(id+"b").style.width=
+ Math.max(0,Math.min(100,value/E0*100))+"%";
+ document.getElementById(id+"v").textContent=
+ value.toFixed(1)+" J";
+}
+
+function update(){
+ const e=energy();
+ bar("k",e.ke);
+ bar("p",e.pe);
+ bar("m",e.me);
+ bar("h",heat);
+ bar("t",e.total);
+}
+
+function message(){
+ const friction=document.getElementById("friction").checked;
+ let box=document.getElementById("explanation");
+
+ if(p<0.25){
+  box.textContent="⬇️ Kaykaycı rampadan aşağı inerken çekim potansiyel enerjisi kinetik enerjiye dönüşüyor.";
+ }else if(p<0.5){
+  box.textContent="⚡ Kaykaycı hızlanıyor. Kinetik enerji artarken potansiyel enerji azalıyor.";
+ }else if(p<0.75){
+  box.textContent="⬆️ Kaykaycı yükselmeye başlıyor. Kinetik enerji potansiyel enerjiye dönüşüyor.";
+ }else{
+  box.textContent="🏁 Kaykaycı rampanın diğer tarafına yaklaşıyor. Enerji dönüşümü devam ediyor.";
+ }
+
+ if(friction && heat>0){
+  box.textContent+=" 🔥 Sürtünme nedeniyle mekanik enerjinin bir kısmı ısıya dönüşüyor.";
+ }
+}
+
+function draw(){
+ ctx.clearRect(0,0,900,430);
+
+ // Gökyüzü
+ let grad=ctx.createLinearGradient(0,0,0,430);
+ grad.addColorStop(0,"#172c59");
+ grad.addColorStop(.7,"#69b6d9");
+ grad.addColorStop(1,"#f4d38b");
+ ctx.fillStyle=grad;
+ ctx.fillRect(0,0,900,430);
+
+ // Bulutlar
+ for(let i=0;i<5;i++){
+  let x=70+i*190;
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  ctx.arc(x,55,18,0,Math.PI*2);
+  ctx.arc(x+22,48,24,0,Math.PI*2);
+  ctx.arc(x+47,55,18,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // Güneş
+ ctx.fillStyle="#ffe77a";
+ ctx.beginPath();
+ ctx.arc(790,80,36,0,Math.PI*2);
+ ctx.fill();
+
+ // Zemin
+ ctx.fillStyle="#245c47";
+ ctx.fillRect(0,350,900,80);
+
+ // Arka planda kaykay parkı tabelası
+ ctx.fillStyle="#183d60";
+ ctx.fillRect(660,170,185,55);
+ ctx.fillStyle="#ffe37d";
+ ctx.font="bold 20px Arial";
+ ctx.fillText("SKATE PARK",675,205);
+
+ // Rampanın gövdesi
+ ctx.beginPath();
+ for(let i=0;i<=300;i++){
+  let q=i/300;
+  let x=55+q*790;
+  let y=345-(height(q)-1)*17;
+  if(i===0)ctx.moveTo(x,y);
+  else ctx.lineTo(x,y);
+ }
+ ctx.lineTo(845,365);
+ ctx.lineTo(55,365);
+ ctx.closePath();
+ ctx.fillStyle="#596579";
+ ctx.fill();
+
+ // Ray yüzeyi
+ ctx.beginPath();
+ for(let i=0;i<=300;i++){
+  let q=i/300;
+  let x=55+q*790;
+  let y=345-(height(q)-1)*17;
+  if(i===0)ctx.moveTo(x,y);
+  else ctx.lineTo(x,y);
+ }
+ ctx.strokeStyle="#222c3b";
+ ctx.lineWidth=15;
+ ctx.stroke();
+ ctx.strokeStyle="#d6e5ed";
+ ctx.lineWidth=5;
+ ctx.stroke();
+
+ // Rampanın destekleri
+ for(let i=0;i<=20;i++){
+  let q=i/20;
+  let x=55+q*790;
+  let y=345-(height(q)-1)*17;
+  ctx.beginPath();
+  ctx.moveTo(x,y+5);
+  ctx.lineTo(x,365);
+  ctx.strokeStyle="#d0d3dc";
+  ctx.lineWidth=4;
+  ctx.stroke();
+ }
+
+ // Kaykaycı
+ let x=55+p*790;
+ let y=345-(height(p)-1)*17;
+
+ ctx.save();
+ ctx.translate(x,y-22);
+
+ // Gövde
+ ctx.fillStyle="#ff5b76";
+ ctx.fillRect(-5,-29,10,23);
+
+ // Kafa
+ ctx.fillStyle="#ffd5a5";
+ ctx.beginPath();
+ ctx.arc(0,-39,9,0,Math.PI*2);
+ ctx.fill();
+
+ // Kask
+ ctx.fillStyle="#263e9b";
+ ctx.beginPath();
+ ctx.arc(0,-42,10,Math.PI,Math.PI*2);
+ ctx.fill();
+
+ // Bacaklar
+ ctx.strokeStyle="#24364e";
+ ctx.lineWidth=5;
+ ctx.beginPath();
+ ctx.moveTo(-3,-8);
+ ctx.lineTo(-12,0);
+ ctx.moveTo(3,-8);
+ ctx.lineTo(12,0);
+ ctx.stroke();
+
+ // Kaykay
+ ctx.fillStyle="#f5ae32";
+ ctx.fillRect(-23,0,46,6);
+
+ ctx.fillStyle="#222";
+ ctx.beginPath();
+ ctx.arc(-15,8,5,0,Math.PI*2);
+ ctx.arc(15,8,5,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.restore();
+
+ // Enerji işaretleri
+ ctx.font="bold 22px Arial";
+ if(running){
+  ctx.fillStyle="#ff9f24";
+  ctx.fillText("⚡",x-12,y-65);
+ }
+
+ // Sürtünme ısı parçacıkları
+ spark.forEach(s=>{
+  ctx.fillStyle="#ff923c";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+  s.x-=1;
+  s.y-=1;
+  s.life--;
+ });
+ spark=spark.filter(s=>s.life>0);
+
+ ctx.fillStyle="#fff";
+ ctx.font="bold 16px Arial";
+ ctx.fillText("BAŞLANGIÇ",45,405);
+ ctx.fillText("BİTİŞ",790,405);
+}
+
+function finish(){
+ running=false;
+ document.getElementById("status").textContent="🏆 Kaykaycı parkuru tamamladı!";
+
+ if(!lastSaved){
+  const e=energy();
+  if(document.getElementById("friction").checked){
+   results.friction={heat:heat,me:e.me,total:e.total};
+   document.getElementById("result2").textContent="Tamamlandı";
+  }else{
+   results.free={heat:heat,me:e.me,total:e.total};
+   document.getElementById("result1").textContent="Tamamlandı";
+  }
+  lastSaved=true;
+ }
+}
+
+function step(now){
+ if(!running)return;
+ let dt=Math.min((now-last)/1000,0.04);
+ last=now;
+
+ let friction=document.getElementById("friction").checked;
+
+ let slope=(height(Math.min(1,p+.001))-
+ height(Math.max(0,p-.001)))/(.002*L);
+
+ let acceleration=-g*slope;
+ if(friction)acceleration-=frictionLoss*g;
+
+ let oldV=v;
+ let newV=Math.sqrt(Math.max(0.25,v*v+2*acceleration*L*.001));
+
+ v=Math.max(.5,newV);
+ p+=((oldV+v)/2)*dt/L*1.3;
+
+ if(friction){
+  let loss=Math.max(0,.5*M*(oldV*oldV-v*v));
+  heat+=loss;
+  heat=Math.min(heat,E0-M*g*height(p));
+  if(Math.random()<.8){
+   spark.push({
+    x:55+p*790,
+    y:345-(height(p)-1)*17,
+    r:2+Math.random()*3,
+    life:18
+   });
+  }
+ }else{
+  heat=0;
+ }
+
+ if(p>=1){
+  p=1;
+  finish();
+ }
+
+ update();
+ message();
+ draw();
+
+ if(running)frame=requestAnimationFrame(step);
+}
+
+function startGame(){
+ if(p>=1||running)return;
+ running=true;
+ last=performance.now();
+ document.getElementById("status").textContent="🛹 Kaykaycı hareket ediyor!";
+ frame=requestAnimationFrame(step);
+}
+
+function pauseGame(){
+ running=false;
+ if(frame)cancelAnimationFrame(frame);
+ document.getElementById("status").textContent="⏸ Deney durduruldu.";
+}
+
+function resetGame(){
+ pauseGame();
+ p=0;
+ v=initialSpeed;
+ heat=0;
+ spark=[];
+ lastSaved=false;
+ document.getElementById("status").textContent="🎟️ Yeni deney için hazır!";
+ update();
+ draw();
+ document.getElementById("explanation").textContent=
+ "Kaykaycıyı hareket ettirerek enerji dönüşümünü keşfet!";
+}
+
+function compare(){
+ let a=results.free,b=results.friction;
+ let box=document.getElementById("comparison");
+
+ if(!a||!b){
+  box.textContent="Önce sürtünme kapalı deneyi, sonra sürtünme açık deneyi tamamla. Her deney öncesinde sıfırla düğmesine bas.";
+  return;
+ }
+
+ box.innerHTML=
+ "🟢 Sürtünmesiz mekanik enerji: "+a.me.toFixed(1)+" J<br>"+
+ "🔴 Sürtünmeli mekanik enerji: "+b.me.toFixed(1)+" J<br>"+
+ "🔥 Isıya dönüşen enerji: "+b.heat.toFixed(1)+" J<br>"+
+ "⚡ Toplam enerji: "+b.total.toFixed(1)+" J<br><br>"+
+ "Sonuç: Sürtünme mekanik enerjiyi azaltır. Azalan enerji ısı enerjisine dönüşür. Toplam enerji korunur.";
+}
+
+resetGame();
+</script>
+</body>
+</html>
