@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Sınıf Fen Bilimleri - Kaykay Enerji Dönüşümü Simülasyonu</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f0f4f8;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0 0 16px 0;
+      color: #475569;
+      font-size: 14px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.98); }
+    #toggleBtn { background: #2563eb; color: #fff; }
+    #resetBtn { background: #64748b; color: #fff; }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #e0f2fe;
+      display: block;
+    }
+    .panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .bar-row {
+      margin-bottom: 12px;
+    }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 20px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.05s linear;
+    }
+    .ke-bar { background: #16a34a; }
+    .pe-bar { background: #ea580c; }
+    .me-bar { background: #2563eb; }
+    .heat-bar { background: #dc2626; }
+    .total-bar { background: #7c3aed; }
+    .info-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kaykaycı Yarım Boru (Half-Pipe) Enerji Simülasyonu</h1>
+    <p class="subtitle">7. Sınıf Fen Bilimleri — Çekim Potansiyel Enerjisi, Kinetik Enerji ve Sürtünme</p>
+
+    <div class="controls">
+      <button id="toggleBtn">Başlat</button>
+      <button id="resetBtn">Sıfırla</button>
+      <label class="toggle-label">
+        <input type="checkbox" id="frictionToggle" />
+        Sürtünme (Açık / Kapalı)
+      </label>
+    </div>
+
+    <div class="grid">
+      <div>
+        <canvas id="simCanvas" width="560" height="360"></canvas>
+        <div class="info-box" id="explanationBox">
+          Kaykaycı rampanın üst noktasında duruyor. Başlat düğmesine basarak hareketi başlatabilirsin.
+        </div>
+        <div class="note">
+          Başlangıç koşulları sabit tutulur: Kütle = 50 kg, Yükseklik aralığı = 0 m – 4 m, g ≈ 10 m/s², Başlangıç enerjisi = 2000 J. (Bu modelde esneklik potansiyel enerjisi ve ses enerjisi yoktur.)
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="bar-row">
+          <div class="bar-header"><span>Kinetik Enerji (KE)</span><span id="keVal">0.0 J</span></div>
+          <div class="bar-track"><div class="bar-fill ke-bar" id="keBar"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-header"><span>Çekim Potansiyel Enerjisi (PE)</span><span id="peVal">2000.0 J</span></div>
+          <div class="bar-track"><div class="bar-fill pe-bar" id="peBar"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-header"><span>Mekanik Enerji (KE + PE)</span><span id="meVal">2000.0 J</span></div>
+          <div class="bar-track"><div class="bar-fill me-bar" id="meBar"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-header"><span>Isıya Dönüşen Enerji</span><span id="heatVal">0.0 J</span></div>
+          <div class="bar-track"><div class="bar-fill heat-bar" id="heatBar"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-header"><span>Toplam Enerji</span><span id="totalVal">2000.0 J</span></div>
+          <div class="bar-track"><div class="bar-fill total-bar" id="totalBar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const toggleBtn = document.getElementById("toggleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const frictionToggle = document.getElementById("frictionToggle");
+    const explanationBox = document.getElementById("explanationBox");
+
+    const keVal = document.getElementById("keVal");
+    const peVal = document.getElementById("peVal");
+    const meVal = document.getElementById("meVal");
+    const heatVal = document.getElementById("heatVal");
+    const totalVal = document.getElementById("totalVal");
+
+    const keBar = document.getElementById("keBar");
+    const peBar = document.getElementById("peBar");
+    const meBar = document.getElementById("meBar");
+    const heatBar = document.getElementById("heatBar");
+    const totalBar = document.getElementById("totalBar");
+
+    const TOTAL_ENERGY = 2000.0;
+    const g = 10.0;
+    const mass = 50.0;
+
+    let xNorm = -1.0;
+    let vNorm = 0.0;
+    let heatEnergy = 0.0;
+    let running = false;
+    let lastTime = null;
+
+    function heightFromX(x) {
+      return 4.0 * (x * x);
+    }
+
+    function screenPosFromX(x) {
+      const centerX = canvas.width / 2;
+      const halfSpan = 210;
+      const bottomY = 305;
+      const topY = 85;
+      const sx = centerX + x * halfSpan;
+      const sy = bottomY - (x * x) * (bottomY - topY);
+      return { sx, sy };
+    }
+
+    function updateUI(ke, pe, me, heat, total, dir) {
+      keVal.textContent = `${ke.toFixed(1)} J`;
+      peVal.textContent = `${pe.toFixed(1)} J`;
+      meVal.textContent = `${me.toFixed(1)} J`;
+      heatVal.textContent = `${heat.toFixed(1)} J`;
+      totalVal.textContent = `${total.toFixed(1)} J`;
+
+      keBar.style.width = `${Math.max(0, Math.min(100, (ke / TOTAL_ENERGY) * 100))}%`;
+      peBar.style.width = `${Math.max(0, Math.min(100, (pe / TOTAL_ENERGY) * 100))}%`;
+      meBar.style.width = `${Math.max(0, Math.min(100, (me / TOTAL_ENERGY) * 100))}%`;
+      heatBar.style.width = `${Math.max(0, Math.min(100, (heat / TOTAL_ENERGY) * 100))}%`;
+      totalBar.style.width = `${Math.max(0, Math.min(100, (total / TOTAL_ENERGY) * 100))}%`;
+
+      if (!running && Math.abs(xNorm + 1) < 0.001 && heat === 0) {
+        explanationBox.textContent =
+          "Kaykaycı en yüksek noktada: Çekim potansiyel enerjisi en büyük (2000 J), kinetik enerjisi 0 J.";
+        return;
+      }
+
+      if (Math.abs(xNorm) < 0.08) {
+        explanationBox.textContent = frictionToggle.checked
+          ? "Kaykaycı rampanın en alt noktasında: Hızı en fazla, kinetik enerji yüksek; sürtünme nedeniyle bir miktar enerji ısıya dönüştü."
+          : "Kaykaycı rampanın en alt noktasında: Çekim potansiyel enerjisi neredeyse tamamen kinetik enerjiye dönüştü.";
+      } else if (dir > 0) {
+        explanationBox.textContent = frictionToggle.checked
+          ? "Kaykaycı rampadan aşağı iniyor: Potansiyel enerji kinetik enerjiye dönüşüyor, sürtünme ise mekanik enerjiyi azaltıp ısıya çeviriyor."
+          : "Kaykaycı rampadan aşağı inerken yükseklik azalıyor; çekim potansiyel enerjisi kinetik enerjiye dönüşüyor.";
+      } else {
+        explanationBox.textContent = frictionToggle.checked
+          ? "Kaykaycı karşı rampaya çıkıyor: Kinetik enerji potansiyel enerjiye dönüşüyor, sürtünme nedeniyle tepe noktasına eskisi kadar çıkamıyor."
+          : "Kaykaycı karşı rampaya çıkarken hızı azalıyor; kinetik enerji çekim potansiyel enerjisine dönüşüyor.";
+      }
+    }
+
+    function drawScene(ke, pe) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillRect(0, 305, canvas.width, 55);
+
+      ctx.beginPath();
+      for (let i = -100; i <= 100; i++) {
+        const px = i / 100;
+        const pos = screenPosFromX(px);
+        if (i === -100) ctx.moveTo(pos.sx, pos.sy);
+        else ctx.lineTo(pos.sx, pos.sy);
+      }
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 8;
+      ctx.stroke();
+
+      const skaterPos = screenPosFromX(xNorm);
+      ctx.save();
+      ctx.translate(skaterPos.sx, skaterPos.sy);
+
+      const angle = Math.atan2(4 * xNorm * (305 - 85), 210);
+      ctx.rotate(angle);
+
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(-18, -8, 36, 5);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(-11, -1, 3.5, 0, Math.PI * 2);
+      ctx.arc(11, -1, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-4, -8);
+      ctx.lineTo(0, -24);
+      ctx.stroke();
+
+      ctx.fillStyle = "#2563eb";
+      ctx.beginPath();
+      ctx.arc(0, -30, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function step(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const dt = Math.min(0.03, (timestamp - lastTime) / 1000);
+      lastTime = timestamp;
+
+      if (running) {
+        const omega = Math.sqrt(g / 2.0);
+        const damping = frictionToggle.checked ? 0.22 : 0.0;
+
+        const acc = -omega * omega * xNorm - damping * vNorm;
+        vNorm += acc * dt;
+        xNorm += vNorm * dt;
+
+        if (xNorm > 1) { xNorm = 1; vNorm = -Math.abs(vNorm) * 0.2; }
+        if (xNorm < -1) { xNorm = -1; vNorm = Math.abs(vNorm) * 0.2; }
+
+        if (frictionToggle.checked && Math.abs(vNorm) < 0.015 && Math.abs(xNorm) < 0.03) {
+          vNorm = 0;
+          xNorm = 0;
+          running = false;
+          toggleBtn.textContent = "Başlat";
+        }
+      }
+
+      const h = heightFromX(xNorm);
+      let pe = Math.min(TOTAL_ENERGY, Math.max(0, mass * g * h));
+
+      if (!frictionToggle.checked) {
+        heatEnergy = 0;
+      } else if (running) {
+        const targetHeat = Math.min(TOTAL_ENERGY * 0.85, heatEnergy + dt * 110);
+        heatEnergy = targetHeat;
+        if (pe + heatEnergy > TOTAL_ENERGY) {
+          pe = Math.max(0, TOTAL_ENERGY - heatEnergy);
+        }
+      }
+
+      const me = Math.max(0, TOTAL_ENERGY - heatEnergy);
+      const ke = Math.max(0, me - pe);
+
+      drawScene(ke, pe);
+      updateUI(ke, pe, me, heatEnergy, TOTAL_ENERGY, vNorm);
+
+      requestAnimationFrame(step);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      running = !running;
+      lastTime = performance.now();
+      toggleBtn.textContent = running ? "Durdur" : "Başlat";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      running = false;
+      xNorm = -1.0;
+      vNorm = 0.0;
+      heatEnergy = 0.0;
+      lastTime = null;
+      toggleBtn.textContent = "Başlat";
+      const h = heightFromX(xNorm);
+      const pe = mass * g * h;
+      drawScene(0, pe);
+      updateUI(0, pe, pe, 0, TOTAL_ENERGY, 0);
+    });
+
+    const initPe = mass * g * heightFromX(xNorm);
+    drawScene(0, initPe);
+    updateUI(0, initPe, initPe, 0, TOTAL_ENERGY, 0);
+    requestAnimationFrame(step);
+  </script>
+</body>
+</html>
