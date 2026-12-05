@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kaykaycı Enerji Dönüşümü</title>
+<style>
+/* Temel kutu modeli ve sıfırlama kuralları */
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html, body {
+width: 100%;
+min-height: 100vh;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+Roboto, Helvetica, Arial, sans-serif;
+background-color: #e0f2fe;
+color: #0f172a;
+line-height: 1.45;
+overflow-x: hidden;
+}
+
+.page-wrapper {
+width: 100%;
+min-height: 100vh;
+padding: 16px;
+background: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 52%, #dcfce7 100%);
+}
+
+.container {
+width: 100%;
+max-width: 1120px;
+margin: 0 auto;
+}
+
+.box {
+width: 100%;
+background-color: #ffffff;
+border: 2px solid #cbd5e1;
+border-radius: 16px;
+padding: 16px;
+margin-bottom: 16px;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.header-top {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.badge-row {
+margin-bottom: 6px;
+}
+
+.badge {
+display: inline-block;
+padding: 3px 10px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 700;
+margin-right: 6px;
+}
+
+.badge-grade {
+background-color: #fef3c7;
+color: #92400e;
+border: 1px solid #f59e0b;
+}
+
+.badge-topic {
+background-color: #e0f2fe;
+color: #0369a1;
+border: 1px solid #0284c7;
+}
+
+h1.main-title {
+font-size: 22px;
+font-weight: 800;
+color: #0f172a;
+}
+
+.tab-group {
+display: inline-flex;
+background-color: #f1f5f9;
+border: 1px solid #cbd5e1;
+border-radius: 12px;
+padding: 4px;
+gap: 6px;
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+padding: 10px 15px;
+min-height: 42px;
+border-radius: 10px;
+border: 1px solid transparent;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+transform: translateY(1px);
+}
+
+.btn-tab {
+background-color: transparent;
+color: #334155;
+}
+
+.btn-tab.active {
+background-color: #0284c7;
+color: #ffffff;
+}
+
+.btn-start {
+background-color: #16a34a;
+color: #ffffff;
+border-color: #15803d;
+}
+
+.btn-start:hover {
+background-color: #15803d;
+}
+
+.btn-pause {
+background-color: #d97706;
+color: #ffffff;
+border-color: #b45309;
+}
+
+.btn-pause:hover {
+background-color: #b45309;
+}
+
+.btn-reset {
+background-color: #f8fafc;
+color: #0f172a;
+border-color: #94a3b8;
+}
+
+.btn-reset:hover {
+background-color: #e2e8f0;
+}
+
+.btn-slow {
+background-color: #eef2ff;
+color: #3730a3;
+border-color: #818cf8;
+}
+
+.btn-slow.active {
+background-color: #4338ca;
+color: #ffffff;
+border-color: #312e81;
+}
+
+.btn-friction {
+width: 100%;
+justify-content: space-between;
+background-color: #f0fdf4;
+color: #166534;
+border-color: #4ade80;
+}
+
+.btn-friction.on {
+background-color: #fef3c7;
+color: #92400e;
+border-color: #f59e0b;
+}
+
+.sim-title-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 10px;
+}
+
+.sim-title {
+font-size: 17px;
+font-weight: 800;
+color: #0f172a;
+}
+
+.pill {
+display: inline-block;
+padding: 4px 12px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 700;
+background-color: #e0f2fe;
+color: #0369a1;
+border: 1px solid #7dd3fc;
+}
+
+.pill.returning {
+background-color: #fef3c7;
+color: #92400e;
+border-color: #f59e0b;
+}
+
+.canvas-stage {
+position: relative;
+width: 100%;
+height: 380px;
+border: 2px solid #0284c7;
+border-radius: 12px;
+overflow: hidden;
+background-color: #e0f2fe;
+}
+
+#simCanvas {
+display: block;
+width: 800px;
+height: 380px;
+max-width: 100%;
+}
+
+.controls-bar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 10px;
+margin-top: 12px;
+}
+
+.speed-banner {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-top: 10px;
+padding: 10px 14px;
+border-radius: 10px;
+background-color: #f1f5f9;
+border: 1px solid #cbd5e1;
+font-size: 13px;
+font-weight: 700;
+color: #0f172a;
+}
+
+.speed-banner.slow-active {
+background-color: #e0e7ff;
+border-color: #6366f1;
+color: #1e1b4b;
+}
+
+.speed-code {
+padding: 2px 9px;
+border-radius: 999px;
+background-color: #0f172a;
+color: #ffffff;
+font-size: 12px;
+}
+
+.speed-banner.slow-active .speed-code {
+background-color: #4338ca;
+}
+
+.settings-row {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+margin-top: 12px;
+padding: 12px;
+border-radius: 12px;
+background-color: #f8fafc;
+border: 1px solid #e2e8f0;
+}
+
+.setting-col {
+flex: 1 1 260px;
+}
+
+.setting-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 6px;
+}
+
+input[type="range"] {
+width: 100%;
+height: 24px;
+accent-color: #0284c7;
+cursor: pointer;
+}
+
+.energy-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.energy-card {
+flex: 1 1 260px;
+background-color: #f8fafc;
+border: 1px solid #cbd5e1;
+border-radius: 12px;
+padding: 12px;
+}
+
+.energy-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 14px;
+font-weight: 800;
+margin-bottom: 6px;
+}
+
+.bar-bg {
+width: 100%;
+height: 18px;
+background-color: #e2e8f0;
+border-radius: 999px;
+overflow: hidden;
+margin-bottom: 6px;
+}
+
+.bar-fill {
+height: 100%;
+width: 0%;
+border-radius: 999px;
+transition: width 0.05s linear;
+}
+
+.fill-pe {
+background-color: #f59e0b;
+}
+
+.fill-ke {
+background-color: #e11d48;
+}
+
+.fill-te {
+background-color: #0284c7;
+}
+
+.energy-note {
+font-size: 12px;
+color: #475569;
+}
+
+.status-note {
+margin-top: 12px;
+padding: 10px 14px;
+border-radius: 10px;
+background-color: #f0f9ff;
+border-left: 4px solid #0284c7;
+font-size: 13px;
+color: #0f172a;
+}
+
+.hidden-panel {
+display: none;
+}
+
+.quiz-header {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 14px;
+padding-bottom: 10px;
+border-bottom: 1px solid #e2e8f0;
+}
+
+.score-pill {
+padding: 8px 14px;
+border-radius: 10px;
+background-color: #fef3c7;
+border: 1px solid #f59e0b;
+color: #78350f;
+font-weight: 800;
+font-size: 14px;
+}
+
+.q-card {
+background-color: #f8fafc;
+border: 1px solid #cbd5e1;
+border-radius: 12px;
+padding: 14px;
+margin-bottom: 12px;
+}
+
+.q-text {
+font-size: 14px;
+font-weight: 700;
+margin-bottom: 10px;
+color: #0f172a;
+}
+
+.q-options {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.q-opt-btn {
+flex: 1 1 200px;
+min-height: 40px;
+padding: 9px 12px;
+border-radius: 9px;
+border: 1px solid #94a3b8;
+background-color: #ffffff;
+color: #0f172a;
+font-size: 13px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+}
+
+.q-opt-btn:hover {
+background-color: #f0f9ff;
+border-color: #0284c7;
+}
+
+.q-opt-btn.correct {
+background-color: #dcfce7;
+border-color: #16a34a;
+color: #14532d;
+font-weight: 700;
+}
+
+.q-opt-btn.wrong {
+background-color: #ffe4e6;
+border-color: #e11d48;
+color: #881337;
+font-weight: 700;
+}
+
+.q-feedback {
+margin-top: 10px;
+padding: 9px 12px;
+border-radius: 8px;
+font-size: 12.5px;
+font-weight: 600;
+}
+
+.q-feedback.ok {
+background-color: #ecfdf5;
+color: #14532d;
+border: 1px solid #86efac;
+}
+
+.q-feedback.no {
+background-color: #fffbeb;
+color: #78350f;
+border: 1px solid #fcd34d;
+}
+
+.quiz-actions {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 10px;
+margin-top: 14px;
+}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+<div class="container">
+<!-- Üst Başlık ve Mod Sekmeleri -->
+<header class="box">
+<div class="header-top">
+<div>
+<div class="badge-row">
+<span class="badge badge-grade">7. Sınıf Fen Bilimleri</span>
+<span class="badge badge-topic">Enerji Dönüşümleri</span>
+</div>
+<h1 class="main-title">Kaykaycı Enerji Dönüşümü</h1>
+</div>
+
+<div class="tab-group" role="tablist" aria-label="Çalışma Modları">
+<button id="tabSimBtn" type="button" class="btn btn-tab active" role="tab"
+aria-selected="true">
+Simülasyon
+</button>
+<button id="tabQuizBtn" type="button" class="btn btn-tab" role="tab"
+aria-selected="false">
+Mini Görev &amp; Test
+</button>
+</div>
+</div>
+</header>
+
+<!-- SİMÜLASYON MODU -->
+<section id="simView">
+<div class="box">
+<div class="sim-title-row">
+<h2 class="sim-title">Kaykay Pisti ve Hareket Simülasyonu</h2>
+<span id="phasePill" class="pill">Hazır • Yüksek Nokta</span>
+</div>
+
+<div id="canvasStage" class="canvas-stage">
+<canvas id="simCanvas" width="800" height="380"></canvas>
+</div>
+
+<!-- Hareket ve Yavaşlatma Düğmeleri -->
+<div class="controls-bar">
+<button id="startBtn" type="button" class="btn btn-start">Başlat</button>
+<button id="pauseBtn" type="button" class="btn btn-pause">Duraklat</button>
+<button id="resetBtn" type="button" class="btn btn-reset">Sıfırla</button>
+<button id="slowMoBtn" type="button" class="btn btn-slow"
+aria-pressed="false">
+Ağır Çekim (0.25x)
+</button>
+</div>
+
+<!-- Hız Durumu Göstergesi -->
+<div id="speedBanner" class="speed-banner">
+<span id="speedStatusLabel">Normal Hız: 0.72x</span>
+<span id="speedCodeBadge" class="speed-code">0.72x</span>
+</div>
+
+<!-- Başlangıç Yüksekliği ve Sürtünme Seçenekleri -->
+<div class="settings-row">
+<div class="setting-col">
+<div class="setting-top">
+<label for="heightRange">Başlangıç Yüksekliği</label>
+<span id="heightReadout">8.0 m</span>
+</div>
+<input id="heightRange" type="range" min="2" max="10" step="0.5" value="8"
+/>
+</div>
+
+<div class="setting-col">
+<div class="setting-top">
+<span>Pist Sürtünmesi</span>
+<span id="speedMsReadout">Hız: 0.0 m/s</span>
+</div>
+<button id="frictionBtn" type="button" class="btn btn-friction"
+aria-pressed="false">
+<span id="frictionLabel">Sürtünmesiz</span>
+<strong id="frictionActionHint">Sürtünmeli Yap</strong>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Canlı Enerji Göstergeleri -->
+<div class="box">
+<h2 class="sim-title" style="margin-bottom: 12px;">Canlı Enerji
+Göstergeleri</h2>
+
+<div class="energy-grid">
+<div class="energy-card">
+<div class="energy-head">
+<span style="color: #b45309;">Potansiyel Enerji (PE)</span>
+<span id="peText">0 J</span>
+</div>
+<div class="bar-bg">
+<div id="peBar" class="bar-fill fill-pe"></div>
+</div>
+<div class="energy-note">Yükseklik arttıkça büyür; pistin en tepesinde en
+fazladır.</div>
+</div>
+
+<div class="energy-card">
+<div class="energy-head">
+<span style="color: #be123c;">Kinetik Enerji (KE)</span>
+<span id="keText">0 J</span>
+</div>
+<div class="bar-bg">
+<div id="keBar" class="bar-fill fill-ke"></div>
+</div>
+<div class="energy-note">Hareket hızı arttıkça büyür; pistin en altında en
+fazladır.</div>
+</div>
+
+<div class="energy-card">
+<div class="energy-head">
+<span style="color: #0369a1;">Toplam Mekanik Enerji</span>
+<span id="teText">0 J</span>
+</div>
+<div class="bar-bg">
+<div id="teBar" class="bar-fill fill-te"></div>
+</div>
+<div id="mechNote" class="energy-note">Sürtünmesiz modda mekanik enerji
+korunur.</div>
+</div>
+</div>
+
+<div id="liveExplanation" class="status-note">
+<strong>Bilgi:</strong> <strong>Başlat</strong> düğmesine bastığında
+kaykaycı seçili başlangıç yüksekliğinden kendiliğinden harekete başlar ve
+tur sonunda başlangıca hareket halinde dönerek devam eder.
+</div>
+</div>
+</section>
+
+<!-- MİNİ GÖREV & TEST MODU -->
+<section id="quizView" class="box hidden-panel">
+<div class="quiz-header">
+<div>
+<span class="badge badge-topic">7. Sınıf Değerlendirme</span>
+<h2 class="sim-title" style="margin-top: 4px;">Mini Görev &amp; Test:
+Enerji Dönüşümleri</h2>
+</div>
+<div id="quizScore" class="score-pill">Puan: 0 / 4</div>
+</div>
+
+<div id="quizContainer"></div>
+
+<div class="quiz-actions">
+<button id="backToSimBtn" type="button" class="btn btn-start">Simülasyona
+Dön</button>
+<button id="resetQuizBtn" type="button" class="btn btn-reset">Testi
+Sıfırla</button>
+</div>
+</section>
+</div>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+// Fizik ve hız sabitleri
+var GRAVITY = 9.8; // m/s^2
+var MAX_HEIGHT = 10.0; // m
+var MASS = 50.0; // kg
+var NORMAL_PACE = 0.72; // Sakin ve gözlemlenebilir temel hız (0.72x)
+var SLOW_MO_FACTOR = 0.25; // Ağır çekim çarpanı (0.25x)
+var REF_MAX_ENERGY = MASS * GRAVITY * MAX_HEIGHT; // 4900 J
+
+// Simülasyon durumu
+var simState = {
+startHeight: 8.0,
+x: -Math.sqrt(0.8),
+dir: 1,
+mechanicalEnergy: MASS * GRAVITY * 8.0,
+friction: false,
+slowMo: false,
+running: false,
+returningToStart: false, // Tur sonunda başlangıca hareketle dönüş durumu
+returnProgress: 0,
+returnFromX: 0,
+returnFromEnergy: 0,
+wheelAngle: 0,
+trail: []
+};
+
+// DOM öğeleri
+var tabSimBtn = document.getElementById("tabSimBtn");
+var tabQuizBtn = document.getElementById("tabQuizBtn");
+var simView = document.getElementById("simView");
+var quizView = document.getElementById("quizView");
+
+var canvasStage = document.getElementById("canvasStage");
+var canvas = document.getElementById("simCanvas");
+var ctx = canvas ? canvas.getContext("2d") : null;
+
+var startBtn = document.getElementById("startBtn");
+var pauseBtn = document.getElementById("pauseBtn");
+var resetBtn = document.getElementById("resetBtn");
+var slowMoBtn = document.getElementById("slowMoBtn");
+
+var speedBanner = document.getElementById("speedBanner");
+var speedStatusLabel = document.getElementById("speedStatusLabel");
+var speedCodeBadge = document.getElementById("speedCodeBadge");
+
+var heightRange = document.getElementById("heightRange");
+var heightReadout = document.getElementById("heightReadout");
+var frictionBtn = document.getElementById("frictionBtn");
+var frictionLabel = document.getElementById("frictionLabel");
+var frictionActionHint = document.getElementById("frictionActionHint");
+var speedMsReadout = document.getElementById("speedMsReadout");
+
+var peText = document.getElementById("peText");
+var keText = document.getElementById("keText");
+var teText = document.getElementById("teText");
+var peBar = document.getElementById("peBar");
+var keBar = document.getElementById("keBar");
+var teBar = document.getElementById("teBar");
+var mechNote = document.getElementById("mechNote");
+var phasePill = document.getElementById("phasePill");
+var liveExplanation = document.getElementById("liveExplanation");
+
+var quizContainer = document.getElementById("quizContainer");
+var quizScore = document.getElementById("quizScore");
+var backToSimBtn = document.getElementById("backToSimBtn");
+var resetQuizBtn = document.getElementById("resetQuizBtn");
+
+var viewW = 800;
+var viewH = 380;
+var lastFrameTime = null;
+
+function clamp(val, minVal, maxVal) {
+return Math.max(minVal, Math.min(maxVal, val));
+}
+
+function getStartX() {
+return -Math.sqrt(clamp(simState.startHeight, 1, MAX_HEIGHT) / MAX_HEIGHT);
+}
+
+function getHeightMeters(xNorm) {
+var c = clamp(xNorm, -1, 1);
+return c * c * MAX_HEIGHT;
+}
+
+function getPotentialEnergy(xNorm) {
+return MASS * GRAVITY * getHeightMeters(xNorm);
+}
+
+// Kanvas boyutunu konteynere göre güvenle senkronize eder
+function syncCanvasSize() {
+try {
+var rect = canvasStage ? canvasStage.getBoundingClientRect() : null;
+var measuredW = rect && rect.width > 40 ? Math.floor(rect.width) : 800;
+var measuredH = rect && rect.height > 40 ? Math.floor(rect.height) : 380;
+viewW = measuredW;
+viewH = measuredH;
+
+var dpr = window.devicePixelRatio && window.devicePixelRatio > 0 ?
+Math.min(window.devicePixelRatio, 2) : 1;
+canvas.width = Math.floor(viewW * dpr);
+canvas.height = Math.floor(viewH * dpr);
+canvas.style.width = viewW + "px";
+canvas.style.height = viewH + "px";
+
+if (ctx) {
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+} catch (err) {
+viewW = 800;
+viewH = 380;
+}
+}
+
+function positionFromStartHeight(meters, autoStart) {
+var h = clamp(meters, 1, MAX_HEIGHT);
+var xAbs = Math.sqrt(h / MAX_HEIGHT);
+simState.startHeight = h;
+simState.x = -xAbs;
+simState.dir = 1;
+simState.mechanicalEnergy = getPotentialEnergy(simState.x);
+simState.returningToStart = false;
+simState.returnProgress = 0;
+simState.trail = [];
+if (typeof autoStart === "boolean") {
+simState.running = autoStart;
+}
+updateUI();
+drawScene();
+}
+
+// Tur veya tepe noktasına ulaşıldığında kaykaycıyı hareket halinde
+// başlangıca geri döndürür
+function beginSmoothReturnToStart() {
+var targetEnergy = MASS * GRAVITY * simState.startHeight;
+simState.returningToStart = true;
+simState.returnProgress = 0;
+simState.returnFromX = simState.x;
+simState.returnFromEnergy = Math.max(simState.mechanicalEnergy,
+getPotentialEnergy(simState.x) + 120);
+simState.mechanicalEnergy = simState.returnFromEnergy;
+simState.dir = -1;
+}
+
+function launchFromButton() {
+try {
+var peNow = getPotentialEnergy(simState.x);
+var keNow = Math.max(0, simState.mechanicalEnergy - peNow);
+
+if (!simState.returningToStart && (simState.mechanicalEnergy < 8 || (keNow
+< 1 && Math.abs(simState.x) < 0.06))) {
+positionFromStartHeight(simState.startHeight, true);
+return;
+}
+
+if (!simState.returningToStart) {
+if (simState.x <= -0.96) {
+simState.dir = 1;
+} else if (simState.x >= 0.96) {
+simState.dir = -1;
+} else if (simState.dir !== 1 && simState.dir !== -1) {
+simState.dir = simState.x < 0 ? 1 : -1;
+}
+}
+
+simState.running = true;
+updateUI();
+} catch (err) {
+simState.running = true;
+updateUI();
+}
+}
+
+function pauseFromButton() {
+simState.running = false;
+updateUI();
+}
+
+function updateUI() {
+try {
+heightReadout.textContent = simState.startHeight.toFixed(1) + " m";
+heightRange.value = String(simState.startHeight);
+
+if (simState.slowMo) {
+slowMoBtn.classList.add("active");
+slowMoBtn.setAttribute("aria-pressed", "true");
+slowMoBtn.textContent = "Ağır Çekim (0.25x): Açık";
+speedBanner.classList.add("slow-active");
+speedStatusLabel.textContent = "Ağır Çekim: 0.25x";
+speedCodeBadge.textContent = "0.25x";
+} else {
+slowMoBtn.classList.remove("active");
+slowMoBtn.setAttribute("aria-pressed", "false");
+slowMoBtn.textContent = "Ağır Çekim (0.25x)";
+speedBanner.classList.remove("slow-active");
+speedStatusLabel.textContent = "Normal Hız: 0.72x";
+speedCodeBadge.textContent = "0.72x";
+}
+
+if (simState.friction) {
+frictionBtn.classList.add("on");
+frictionBtn.setAttribute("aria-pressed", "true");
+frictionLabel.textContent = "Sürtünmeli";
+frictionActionHint.textContent = "Sürtünmesiz Yap";
+mechNote.textContent = "Sürtünmeli mod: tur sonunda başlangıca hareketle dönerken enerji tazelenir ve inişte sürtünme etkisi sürer.";
+} else {
+frictionBtn.classList.remove("on");
+frictionBtn.setAttribute("aria-pressed", "false");
+frictionLabel.textContent = "Sürtünmesiz";
+frictionActionHint.textContent = "Sürtünmeli Yap";
+mechNote.textContent = "Sürtünmesiz mod: potansiyel ve kinetik enerji dönüşürken mekanik enerji korunur.";
+}
+
+var pe = getPotentialEnergy(simState.x);
+var ke = Math.max(0, simState.mechanicalEnergy - pe);
+var te = Math.max(0, simState.mechanicalEnergy);
+var speedMs = Math.sqrt((2 * ke) / MASS);
+var hCurr = getHeightMeters(simState.x);
+
+peText.textContent = Math.round(pe) + " J";
+keText.textContent = Math.round(ke) + " J";
+teText.textContent = Math.round(te) + " J";
+speedMsReadout.textContent = "Hız: " + speedMs.toFixed(1) + " m/s";
+
+peBar.style.width = clamp((pe / REF_MAX_ENERGY) * 100, 0, 100).toFixed(1) +
+"%";
+keBar.style.width = clamp((ke / REF_MAX_ENERGY) * 100, 0, 100).toFixed(1) +
+"%";
+teBar.style.width = clamp((te / REF_MAX_ENERGY) * 100, 0, 100).toFixed(1) +
+"%";
+
+phasePill.classList.remove("returning");
+
+if (simState.returningToStart) {
+phasePill.classList.add("returning");
+phasePill.textContent = "Başlangıca Dönüş • Hareket Halinde";
+liveExplanation.innerHTML =
+"<strong>Başlangıca Dönüş:</strong> Kaykaycı pistte turunu tamamladı ve durmadan, kendi hareket formuyla başlangıç noktasına doğru ilerliyor.";
+} else if (!simState.running && Math.abs(simState.x - getStartX()) < 0.02) {
+phasePill.textContent = "Hazır • " + hCurr.toFixed(1) + " m";
+liveExplanation.innerHTML =
+"<strong>Hazır:</strong> Kaykaycı <strong>" + hCurr.toFixed(1) + " m</strong> yükseklikte bekliyor. <strong>Başlat</strong> düğmesine basarak hareketi başlatabilirsin.";
+} else if (Math.abs(simState.x) < 0.14) {
+phasePill.textContent = "En Alt Nokta • KE En Yüksek";
+liveExplanation.innerHTML =
+"<strong>En Alt Nokta:</strong> Yükseklik en az olduğu için potansiyel enerji düştü, hız en yüksek olduğu için <strong>kinetik enerji</strong> en büyük değerine ulaştı.";
+} else if (Math.abs(simState.x) > 0.72) {
+phasePill.textContent = "Yüksek Nokta (" + hCurr.toFixed(1) + " m) • PE Yüksek";
+liveExplanation.innerHTML =
+"<strong>Yüksek Nokta (" + hCurr.toFixed(1) + " m):</strong> Rampada yükseldikçe hız azalır ve <strong>potansiyel enerji</strong> yeniden artar.";
+} else {
+phasePill.textContent = "Eğimde (" + hCurr.toFixed(1) + " m)";
+liveExplanation.innerHTML =
+"<strong>Enerji Dönüşümü:</strong> Kaykaycı pist boyunca ilerledikçe potansiyel ve kinetik enerji birbirine dönüşüyor.";
+}
+} catch (err) {
+// Hata durumunda arayüzün çökmesini engelle
+}
+}
+
+// Hareket halindeki kaykaycıyı günceller; tur/tepe sonunda akıcı biçimde
+// başlangıca döndürür
+function stepSimulation(dtSec) {
+try {
+if (!simState.running) return;
+
+var pace = NORMAL_PACE * (simState.slowMo ? SLOW_MO_FACTOR : 1.0);
+var effectiveDt = Math.min(dtSec, 0.05) * pace;
+
+if (simState.returningToStart) {
+var targetX = getStartX();
+var targetEnergy = MASS * GRAVITY * simState.startHeight;
+var prevX = simState.x;
+
+// Başlangıca hareket halinde yumuşak dönüş ilerlemesi
+simState.returnProgress = clamp(simState.returnProgress + effectiveDt *
+0.85, 0, 1);
+var eased = 1 - Math.pow(1 - simState.returnProgress, 2);
+var nextReturnX = simState.returnFromX + (targetX - simState.returnFromX) *
+eased;
+
+simState.dir = nextReturnX >= prevX ? 1 : -1;
+simState.x = nextReturnX;
+simState.mechanicalEnergy =
+simState.returnFromEnergy + (targetEnergy - simState.returnFromEnergy) *
+eased;
+simState.wheelAngle += simState.dir * effectiveDt * 9.0;
+
+simState.trail.push(simState.x);
+if (simState.trail.length > 22) {
+simState.trail.shift();
+}
+
+if (simState.returnProgress >= 1) {
+simState.x = targetX;
+simState.mechanicalEnergy = targetEnergy;
+simState.returningToStart = false;
+simState.returnProgress = 0;
+simState.dir = 1; // Başlangıç noktasından kendi hareket akışıyla devam
+}
+
+updateUI();
+return;
+}
+
+var steps = 6;
+var subDt = effectiveDt / steps;
+
+for (var i = 0; i < steps; i++) {
+var peNow = getPotentialEnergy(simState.x);
+var keNow = Math.max(0, simState.mechanicalEnergy - peNow);
+var vMs = Math.sqrt((2 * keNow) / MASS);
+var slopeFactor = Math.sqrt(1 + 4 * simState.x * simState.x);
+var dxPerSec = vMs / (Math.sqrt(MAX_HEIGHT) * slopeFactor);
+
+var nextX = simState.x + simState.dir * dxPerSec * subDt;
+
+if (nextX >= 0.96) {
+simState.x = 0.96;
+beginSmoothReturnToStart();
+break;
+}
+
+if (nextX <= -0.96) {
+nextX = -0.96;
+simState.dir = 1;
+}
+
+if (simState.friction) {
+var deltaDist = Math.abs(nextX - simState.x);
+simState.mechanicalEnergy = Math.max(
+0,
+simState.mechanicalEnergy - simState.mechanicalEnergy * deltaDist * 0.14
+);
+}
+
+var nextPe = getPotentialEnergy(nextX);
+if (simState.mechanicalEnergy - nextPe <= 0.02 && Math.abs(nextX) > 0.04) {
+if (nextX > 0) {
+simState.x = nextX;
+beginSmoothReturnToStart();
+break;
+} else {
+simState.dir = 1;
+}
+}
+
+simState.x = nextX;
+simState.wheelAngle += simState.dir * vMs * subDt * 0.45;
+}
+
+simState.trail.push(simState.x);
+if (simState.trail.length > 22) {
+simState.trail.shift();
+}
+
+if (!simState.returningToStart && simState.mechanicalEnergy < 4) {
+beginSmoothReturnToStart();
+}
+
+updateUI();
+} catch (err) {
+simState.running = false;
+}
+}
+
+function getRampLayout() {
+var padX = Math.max(44, viewW * 0.09);
+var topY = Math.max(46, viewH * 0.15);
+var bottomY = viewH - Math.max(42, viewH * 0.13);
+var spanW = Math.max(140, viewW - padX * 2);
+var spanH = Math.max(90, bottomY - topY);
+return {
+padX: padX,
+topY: topY,
+bottomY: bottomY,
+spanW: spanW,
+spanH: spanH
+};
+}
+
+function normToPoint(xNorm, layout) {
+var hRatio = clamp(xNorm * xNorm, 0, 1);
+return {
+x: layout.padX + ((xNorm + 1) * 0.5) * layout.spanW,
+y: layout.bottomY - hRatio * layout.spanH
+};
+}
+
+function drawScene() {
+try {
+if (!ctx) return;
+
+var layout = getRampLayout();
+ctx.clearRect(0, 0, viewW, viewH);
+
+// Gökyüzü ve zemin arka planı
+ctx.fillStyle = "#e0f2fe";
+ctx.fillRect(0, 0, viewW, layout.bottomY);
+
+ctx.fillStyle = "#bbf7d0";
+ctx.fillRect(0, layout.bottomY, viewW, viewH - layout.bottomY);
+
+// Yükseklik referans çizgileri (2m, 5m, 8m, 10m)
+var markers = [2, 5, 8, 10];
+ctx.font = "bold 11px system-ui, sans-serif";
+ctx.textAlign = "right";
+for (var mIdx = 0; mIdx < markers.length; mIdx++) {
+var mVal = markers[mIdx];
+var yMark = layout.bottomY - (mVal / MAX_HEIGHT) * layout.spanH;
+
+ctx.strokeStyle = "rgba(15, 23, 42, 0.16)";
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(layout.padX, yMark);
+ctx.lineTo(layout.padX + layout.spanW, yMark);
+ctx.stroke();
+
+ctx.fillStyle = "#334155";
+ctx.fillText(mVal + " m", layout.padX - 8, yMark + 4);
+}
+
+// Başlangıç yüksekliği işaretçisi
+var startPt = normToPoint(getStartX(), layout);
+ctx.save();
+ctx.strokeStyle = "#16a34a";
+ctx.lineWidth = 1.5;
+ctx.setLineDash([4, 4]);
+ctx.beginPath();
+ctx.moveTo(layout.padX, startPt.y);
+ctx.lineTo(startPt.x, startPt.y);
+ctx.stroke();
+ctx.restore();
+
+ctx.fillStyle = "#15803d";
+ctx.beginPath();
+ctx.arc(startPt.x, startPt.y, 4.5, 0, Math.PI * 2);
+ctx.fill();
+
+// Kavisli rampa bloğu
+var segments = 70;
+ctx.beginPath();
+for (var i = 0; i <= segments; i++) {
+var xn = -1 + (2 * i) / segments;
+var pt = normToPoint(xn, layout);
+if (i === 0) ctx.moveTo(pt.x, pt.y);
+else ctx.lineTo(pt.x, pt.y);
+}
+var rightEnd = normToPoint(1, layout);
+var leftEnd = normToPoint(-1, layout);
+ctx.lineTo(rightEnd.x, layout.bottomY);
+ctx.lineTo(leftEnd.x, layout.bottomY);
+ctx.closePath();
+ctx.fillStyle = "#475569";
+ctx.fill();
+
+// Rampa üst ray çizgisi
+ctx.beginPath();
+for (var j = 0; j <= segments; j++) {
+var xRay = -1 + (2 * j) / segments;
+var ptRay = normToPoint(xRay, layout);
+if (j === 0) ctx.moveTo(ptRay.x, ptRay.y);
+else ctx.lineTo(ptRay.x, ptRay.y);
+}
+ctx.strokeStyle = "#f59e0b";
+ctx.lineWidth = 6;
+ctx.lineCap = "round";
+ctx.stroke();
+
+// Hareket iz noktaları
+for (var t = 0; t < simState.trail.length; t++) {
+var trPt = normToPoint(simState.trail[t], layout);
+var alpha = (t + 1) / simState.trail.length;
+ctx.fillStyle = simState.returningToStart
+? "rgba(217, 119, 6, " + (alpha * 0.45).toFixed(2) + ")"
+: "rgba(2, 132, 199, " + (alpha * 0.45).toFixed(2) + ")";
+ctx.beginPath();
+ctx.arc(trPt.x, trPt.y - 8, 3.5, 0, Math.PI * 2);
+ctx.fill();
+}
+
+// Kaykaycı ve kaykay çizimi
+var skaterPos = normToPoint(simState.x, layout);
+var derivative = -(2 * simState.x * layout.spanH) / (layout.spanW * 0.5);
+var tiltAngle = Math.atan(derivative);
+
+ctx.save();
+ctx.translate(skaterPos.x, skaterPos.y);
+ctx.rotate(tiltAngle);
+
+// Kaykay tekerlekleri
+var wheelOffsets = [-13, 13];
+for (var w = 0; w < wheelOffsets.length; w++) {
+var wx = wheelOffsets[w];
+ctx.fillStyle = "#0f172a";
+ctx.beginPath();
+ctx.arc(wx, -3.5, 4, 0, Math.PI * 2);
+ctx.fill();
+
+// Dönen jant çizgisi
+ctx.strokeStyle = "#f8fafc";
+ctx.lineWidth = 1.4;
+ctx.beginPath();
+ctx.moveTo(wx - Math.cos(simState.wheelAngle) * 2.5, -3.5 -
+Math.sin(simState.wheelAngle) * 2.5);
+ctx.lineTo(wx + Math.cos(simState.wheelAngle) * 2.5, -3.5 +
+Math.sin(simState.wheelAngle) * 2.5);
+ctx.stroke();
+}
+
+// Kaykay tahtası
+ctx.strokeStyle = "#e11d48";
+ctx.lineWidth = 5;
+ctx.lineCap = "round";
+ctx.beginPath();
+ctx.moveTo(-21, -8);
+ctx.quadraticCurveTo(0, -6, 21, -8);
+ctx.stroke();
+
+// Bacaklar
+ctx.strokeStyle = "#1e293b";
+ctx.lineWidth = 3.5;
+ctx.beginPath();
+ctx.moveTo(-8, -9);
+ctx.lineTo(-4, -19);
+ctx.lineTo(-8, -28);
+ctx.moveTo(8, -9);
+ctx.lineTo(4, -19);
+ctx.lineTo(-6, -28);
+ctx.stroke();
+
+// Gövde (forma)
+ctx.strokeStyle = "#0284c7";
+ctx.lineWidth = 6;
+ctx.beginPath();
+ctx.moveTo(-6, -28);
+ctx.lineTo(2, -43);
+ctx.stroke();
+
+// Kollar (denge için açık)
+ctx.strokeStyle = "#f59e0b";
+ctx.lineWidth = 3.4;
+ctx.beginPath();
+ctx.moveTo(0, -40);
+ctx.lineTo(-15, -34);
+ctx.moveTo(1, -40);
+ctx.lineTo(15, -35);
+ctx.stroke();
+
+// Kafa ve kask
+ctx.fillStyle = "#fde68a";
+ctx.beginPath();
+ctx.arc(3, -49, 5.5, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "#ea580c";
+ctx.beginPath();
+ctx.arc(2.5, -50, 6.2, Math.PI, Math.PI * 2);
+ctx.fill();
+
+ctx.restore();
+} catch (err) {
+// Çizim hatası durumunda sessizce devam et
+}
+}
+
+function animationLoop(timestamp) {
+try {
+if (lastFrameTime === null) {
+lastFrameTime = timestamp;
+}
+var dtSec = (timestamp - lastFrameTime) / 1000;
+lastFrameTime = timestamp;
+
+stepSimulation(dtSec);
+drawScene();
+} catch (err) {
+// Döngüyü canlı tut
+}
+window.requestAnimationFrame(animationLoop);
+}
+
+// Sekme geçişleri
+function switchTab(mode) {
+var isQuiz = mode === "quiz";
+if (isQuiz) {
+simView.classList.add("hidden-panel");
+quizView.classList.remove("hidden-panel");
+tabSimBtn.classList.remove("active");
+tabQuizBtn.classList.add("active");
+tabSimBtn.setAttribute("aria-selected", "false");
+tabQuizBtn.setAttribute("aria-selected", "true");
+} else {
+quizView.classList.add("hidden-panel");
+simView.classList.remove("hidden-panel");
+tabQuizBtn.classList.remove("active");
+tabSimBtn.classList.add("active");
+tabQuizBtn.setAttribute("aria-selected", "true");
+tabSimBtn.setAttribute("aria-selected", "false");
+syncCanvasSize();
+drawScene();
+}
+}
+
+// Düğme ve kontrol dinleyicileri
+if (startBtn) {
+startBtn.addEventListener("click", launchFromButton);
+}
+if (pauseBtn) {
+pauseBtn.addEventListener("click", pauseFromButton);
+}
+if (resetBtn) {
+resetBtn.addEventListener("click", function () {
+simState.friction = false;
+simState.slowMo = false;
+positionFromStartHeight(8.0, false);
+});
+}
+if (slowMoBtn) {
+slowMoBtn.addEventListener("click", function () {
+simState.slowMo = !simState.slowMo;
+updateUI();
+});
+}
+if (heightRange) {
+heightRange.addEventListener("input", function (ev) {
+var val = parseFloat(ev.target.value);
+if (!isNaN(val)) {
+positionFromStartHeight(val, false);
+}
+});
+}
+if (frictionBtn) {
+frictionBtn.addEventListener("click", function () {
+simState.friction = !simState.friction;
+updateUI();
+});
+}
+
+if (tabSimBtn) {
+tabSimBtn.addEventListener("click", function () {
+switchTab("sim");
+});
+}
+if (tabQuizBtn) {
+tabQuizBtn.addEventListener("click", function () {
+switchTab("quiz");
+});
+}
+if (backToSimBtn) {
+backToSimBtn.addEventListener("click", function () {
+switchTab("sim");
+});
+}
+
+// 7. Sınıf Mini Görev & Test Soruları
+var quizQuestions = [
+{
+id: "q1",
+question: "1. Kaykaycı rampanın en yüksek noktasındayken hangi enerji en büyüktür?",
+options: ["Potansiyel enerji", "Kinetik enerji", "Isı enerjisi"],
+correctIndex: 0,
+explanation: "Yerden yükseklik en fazla olduğunda çekim potansiyel enerjisi en büyük değerindedir."
+},
+{
+id: "q2",
+question: "2. Kaykaycı yukarıdan aşağı doğru inerken potansiyel ve kinetik enerji nasıl değişir?",
+options: [
+"Potansiyel azalır, kinetik artar",
+"Potansiyel artar, kinetik azalır",
+"İkisi de sıfır olur"
+],
+correctIndex: 0,
+explanation: "Yükseklik azaldıkça potansiyel enerji kinetik enerjiye dönüşür ve kaykaycının hızı artar."
+},
+{
+id: "q3",
+question: "3. Sürtünmesiz bir kaykay pistinde toplam mekanik enerji için hangisi doğrudur?",
+options: ["Sürekli azalır", "Korunur (sabit kalır)", "Sürekli artar"],
+correctIndex: 1,
+explanation: "Sürtünmesiz ortamda potansiyel ve kinetik enerji birbirine dönüşürken toplam mekanik enerji korunur."
+},
+{
+id: "q4",
+question: "4. Sürtünme aktif olduğunda mekanik enerjinin azalan kısmı neye dönüşür?",
+options: ["Isı enerjisine", "Işık enerjisine", "Kimyasal enerjiye"],
+correctIndex: 0,
+explanation: "Kaykay tekerlekleri ve pist arasındaki sürtünme nedeniyle mekanik enerjinin bir kısmı ısı enerjisine dönüşür."
+}
+];
+
+var selectedAnswers = {};
+
+function renderQuiz() {
+try {
+if (!quizContainer) return;
+quizContainer.innerHTML = "";
+var score = 0;
+
+for (var i = 0; i < quizQuestions.length; i++) {
+var item = quizQuestions[i];
+var userChoice = selectedAnswers[item.id];
+var answered = typeof userChoice === "number";
+var isCorrect = answered && userChoice === item.correctIndex;
+if (isCorrect) {
+score += 1;
+}
+
+var card = document.createElement("div");
+card.className = "q-card";
+
+var qTitle = document.createElement("p");
+qTitle.className = "q-text";
+qTitle.textContent = item.question;
+card.appendChild(qTitle);
+
+var optsWrap = document.createElement("div");
+optsWrap.className = "q-options";
+
+for (var o = 0; o < item.options.length; o++) {
+(function (qId, optIdx, optLabel) {
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "q-opt-btn";
+btn.textContent = optLabel;
+
+if (answered) {
+if (optIdx === item.correctIndex) {
+btn.classList.add("correct");
+} else if (optIdx === userChoice) {
+btn.classList.add("wrong");
+}
+}
+
+btn.addEventListener("click", function () {
+selectedAnswers[qId] = optIdx;
+renderQuiz();
+});
+
+optsWrap.appendChild(btn);
+})(item.id, o, item.options[o]);
+}
+
+card.appendChild(optsWrap);
+
+if (answered) {
+var fb = document.createElement("div");
+fb.className = "q-feedback " + (isCorrect ? "ok" : "no");
+fb.textContent = (isCorrect ? "Doğru! " : "Tekrar deneyelim: ") +
+item.explanation;
+card.appendChild(fb);
+}
+
+quizContainer.appendChild(card);
+}
+
+if (quizScore) {
+quizScore.textContent = "Puan: " + score + " / " + quizQuestions.length;
+}
+} catch (err) {
+// Sessiz hata koruması
+}
+}
+
+if (resetQuizBtn) {
+resetQuizBtn.addEventListener("click", function () {
+selectedAnswers = {};
+renderQuiz();
+});
+}
+
+window.addEventListener("resize", function () {
+syncCanvasSize();
+drawScene();
+});
+
+// İlk yüklemede hemen çizim ve döngüyü başlat
+syncCanvasSize();
+updateUI();
+renderQuiz();
+drawScene();
+window.requestAnimationFrame(animationLoop);
+})();
+</script>
+</body>
+</html>
