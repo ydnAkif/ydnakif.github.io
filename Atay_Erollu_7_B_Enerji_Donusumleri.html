@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enerji Dönüşümü Oyunu – 7. Sınıf</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--blue:#2563eb;--cyan:#06b6d4;--green:#16a34a;--orange:#f97316;--bg:#f3f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1050px;margin:auto;padding:18px}.hero{background:linear-gradient(120deg,#172554,#2563eb);color:white;border-radius:22px;padding:22px;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:clamp(24px,5vw,36px)}.hero p{margin:0;color:#dbeafe}
+.panel{background:white;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 5px 22px #1e3a8a12}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:#e2e8f0;color:#172033}.btn.primary{background:var(--blue);color:white}.btn:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f1f5f9;border-radius:12px;font-weight:650}
+.scene{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(#dff3ff 0 68%,#d8f0d6 68%);height:290px}
+svg{width:100%;height:100%;display:block}.energy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.meter{padding:13px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0}.meter-head{display:flex;justify-content:space-between;gap:8px;font-weight:700}.meter strong{font-size:22px;font-variant-numeric:tabular-nums}.bar{height:11px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0%;transition:width .12s;border-radius:99px}
+.kin{background:#2563eb}.pot{background:#16a34a}.mech{background:#8b5cf6}.heat{background:#f97316}.total{background:#0f172a}
+.note{background:#eff6ff;border-left:4px solid #3b82f6;padding:13px;border-radius:10px;line-height:1.5}.stats{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}.stats span{background:#f1f5f9;padding:7px 10px;border-radius:9px}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;background:#f1f5f9}.quiz button:hover{background:#dbeafe}.feedback{font-weight:700;min-height:25px;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+@media(min-width:700px){.energy-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.meter strong{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><h1>⚡ Enerji Dönüşümü Oyunu</h1><p>7. sınıf Fen Bilimleri · Kaykay rampasında enerjiyi keşfet!</p></header>
+<section class="panel">
+ <div class="controls">
+  <button class="btn primary" id="start">▶ Başlat</button>
+  <button class="btn" id="reset">↺ Sıfırla</button>
+  <label class="toggle"><input type="checkbox" id="friction"> Sürtünmeyi aç</label>
+  <label class="toggle">Hız: <input type="range" id="speed" min=".5" max="2" step=".25" value="1"><span id="speedVal">1×</span></label>
+ </div>
+ <p class="stats"><span>Senaryo: U biçimli kaykay rampası</span><span>Kütle: 1 kg</span><span>Başlangıç yüksekliği: 10 m</span><span>Yer çekimi: 9,8 m/s²</span></p>
+</section>
+<section class="panel">
+ <div class="scene">
+  <svg viewBox="0 0 900 290" role="img" aria-label="U biçimli kaykay rampasında hareket eden top">
+   <defs><linearGradient id="ramp" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>
+   <path d="M0 65 Q145 65 240 205 Q450 325 660 205 Q755 65 900 65" fill="none" stroke="#94a3b8" stroke-width="30" stroke-linecap="round"/>
+   <path d="M0 65 Q145 65 240 205 Q450 325 660 205 Q755 65 900 65" fill="none" stroke="url(#ramp)" stroke-width="23" stroke-linecap="round"/>
+   <path d="M0 65 Q145 65 240 205 Q450 325 660 205 Q755 65 900 65" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 10"/>
+   <text x="20" y="35" font-size="16" fill="#334155">Başlangıç</text><text x="790" y="35" font-size="16" fill="#334155">Karşı yamaç</text>
+   <g id="ball"><circle r="17" fill="#f97316" stroke="#9a3412" stroke-width="3"/><circle cx="-5" cy="-5" r="5" fill="#fed7aa"/></g>
+   <g id="spark" opacity="0"><path d="M0 -15L4 -4L15 0L4 4L0 15L-4 4L-15 0L-4 -4Z" fill="#fbbf24"/></g>
+  </svg>
+ </div>
+ <div class="energy-grid" style="margin-top:14px">
+  <div class="meter"><div class="meter-head"><span>🏃 Kinetik</span><span>J</span></div><strong id="ke">0,0</strong><div class="bar"><div class="fill kin" id="keBar"></div></div></div>
+  <div class="meter"><div class="meter-head"><span>⛰️ Çekim potansiyel</span><span>J</span></div><strong id="pe">98,0</strong><div class="bar"><div class="fill pot" id="peBar"></div></div></div>
+  <div class="meter"><div class="meter-head"><span>⚙️ Mekanik</span><span>J</span></div><strong id="me">98,0</strong><div class="bar"><div class="fill mech" id="meBar"></div></div></div>
+  <div class="meter"><div class="meter-head"><span>🔥 Isıya dönüşen</span><span>J</span></div><strong id="he">0,0</strong><div class="bar"><div class="fill heat" id="heBar"></div></div></div>
+  <div class="meter"><div class="meter-head"><span>🔒 Toplam</span><span>J</span></div><strong id="te">98,0</strong><div class="bar"><div class="fill total" id="teBar"></div></div></div>
+ </div>
+</section>
+<section class="panel"><h2>🔎 Gözlemle ve öğren</h2><div class="note" id="explain" aria-live="polite">Başlat'a bas. Cisim aşağı inerken çekim potansiyel enerjisi azalır, kinetik enerjisi artar.</div>
+<p style="margin-bottom:6px"><b>Enerji korunumu:</b> Kinetik + potansiyel + ısıya dönüşen enerji = toplam enerji.</p>
+<div class="stats"><span id="status">Durum: Hazır</span><span id="conserve">Toplam enerji: 98,0 J</span></div></section>
+<section class="panel quiz"><h2>🧠 Mini bilgi testi</h2><p><b>Sürtünme açıldığında mekanik enerjiye ne olur?</b></p>
+<button class="btn" data-answer="wrong">A) Sürekli artar.</button><button class="btn" data-answer="right">B) Bir bölümü ısı enerjisine dönüşür ve azalır.</button><button class="btn" data-answer="wrong">C) Tamamı yok olur.</button><div class="feedback" id="feedback" aria-live="polite"></div></section>
+<footer>Bu oyun basitleştirilmiş bir fizik modelidir. Enerji değerleri joule (J) cinsindendir.</footer>
+</div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),g=9.8,h0=10,total0=98;
+ let t=0,running=false,last=0,heat=0,raf=0;
+ const friction=$('friction'),ball=$('ball'),spark=$('spark');
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=v=>v.toFixed(1).replace('.',',');
+ function heightAt(p){return 10*(1-Math.sin(Math.PI*p/2)**2)*.98 + .2}
+ function render(){
+  const p=clamp(t,0,1),h=heightAt(p),pe=h*g,available=total0-pe;
+  const k=friction.checked?.78:1;
+  const desiredHeat=friction.checked?Math.min(available*.24,heat):0;
+  const ke=Math.max(0,available-desiredHeat),me=ke+pe,tot=me+desiredHeat;
+  // U-ramp motion: ball moves from left rim, through the bottom, toward right rim.
+  const x=35+p*830, y=65+140*Math.sin(Math.PI*p);
+  ball.setAttribute('transform',`translate(${x} ${y})`);
+  spark.setAttribute('transform',`translate(${x+23} ${y-18})`);
+  spark.setAttribute('opacity',friction.checked&&running?'.9':'0');
+  [['ke',ke],['pe',pe],['me',me],['he',desiredHeat],['te',tot]].forEach(([id,v])=>$(id).textContent=fmt(v));
+  [['keBar',ke],['peBar',pe],['meBar',me],['heBar',desiredHeat],['teBar',tot]].forEach(([id,v])=>$(id).style.width=clamp(v/total0*100,0,100)+'%');
+  $('conserve').textContent='Toplam enerji: '+fmt(tot)+' J';
+  $('explain').textContent=friction.checked
+   ? (p<.5?'Cisim aşağı inerken çekim potansiyel enerjisi kinetik enerjiye dönüşüyor. Sürtünme, mekanik enerjinin bir bölümünü ısıya dönüştürüyor.':'Sürtünme nedeniyle mekanik enerji azaldı; ısıya dönüşen enerji arttı. Toplam enerji yaklaşık sabit kalıyor.')
+   : 'Sürtünme kapalı: Çekim potansiyel enerjisi kinetik enerjiye dönüşüyor. Kinetik ve potansiyel enerjinin toplamı (mekanik enerji) sabit kalıyor.';
+ $('status').textContent=running?'Durum: Hareket ediyor':p>=1?'Durum: Tur tamamlandı':'Durum: Duraklatıldı';
+ }
+ function step(now){if(!running)return;let dt=Math.min((now-last)/1000,.05);last=now;t+=dt*.18*Number($('speed').value);if(friction.checked)heat=Math.min(24,heat+dt*3.8);if(t>=1){t=1;running=false;$('start').textContent='▶ Yeniden başlat'}render();if(running)raf=requestAnimationFrame(step)}
+ $('start').onclick=()=>{if(t>=1){t=0;heat=0}running=!running;$('start').textContent=running?'Ⅱ Duraklat':'▶ Devam et';last=performance.now();render();if(running)raf=requestAnimationFrame(step)};
+ $('reset').onclick=()=>{running=false;t=0;heat=0;$('start').textContent='▶ Başlat';cancelAnimationFrame(raf);render()};
+ friction.onchange=()=>{heat=0;render()};
+ $('speed').oninput=()=>{$('speedVal').textContent=$('speed').value+'×'};
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{$('feedback').textContent=b.dataset.answer==='right'?'✓ Doğru! Mekanik enerjinin bir bölümü ısıya dönüşür.':'Tekrar dene. Enerji yok olmaz; başka bir enerji türüne dönüşür.';$('feedback').style.color=b.dataset.answer==='right'?'#15803d':'#b45309'});
+ render();
+})();
+</script>
+</body></html>
