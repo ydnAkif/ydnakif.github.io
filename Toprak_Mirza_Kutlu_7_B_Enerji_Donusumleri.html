@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zipline Enerji Dönüşümü Simülasyonu ve Oyunu (7. Sınıf Fen)</title>
+    <!-- Tailwind CSS 3.4.17, compiled for offline use (MIT) -->
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.right-3{right:.75rem}.top-3{top:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-\[320px\]{height:320px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-t{border-top-width:1px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-orange-500{--tw-border-opacity:1;border-color:rgb(249 115 22/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(59,130,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgba(37,99,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-purple-600{--tw-gradient-from:#9333ea var(--tw-gradient-from-position);--tw-gradient-to:rgba(147,51,234,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-indigo-600{--tw-gradient-to:rgba(79,70,229,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#4f46e5 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-red-500{--tw-gradient-to:#ef4444 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.to-violet-600{--tw-gradient-to:#7c3aed var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-50{opacity:.5}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-emerald-600\/20{--tw-shadow-color:rgba(5,150,105,.2);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.hover\:border-orange-400:hover{--tw-border-opacity:1;border-color:rgb(251 146 60/var(--tw-border-opacity,1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:h-\[390px\]{height:390px}.sm\:flex-row{flex-direction:row}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}}</style>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Özel Kaydırıcı (Range Slider) Tasarımı */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #cbd5e1;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* Kanvas Duyarlı Alan */
+        #simCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+        }
+        /* Yumuşak bar geçişleri */
+        .energy-bar-fill {
+            transition: width 0.08s linear;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Üst Başlık Çubuğu -->
+    <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm">
+                    <svg class="w-8 h-8 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide">ZİPLİNE ENERJİ LABORATUVARI</h1>
+                    <p class="text-xs sm:text-sm text-blue-100">7. Sınıf Fen Bilimleri • Kuvvet ve Enerji Dönüşümleri Simülasyonu</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-white/15 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">
+                <span>⚡ Enerjinin Korunumu:</span>
+                <span class="font-bold text-amber-300">E<sub>Toplam</sub> = PE + KE + Isı</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 space-y-6">
+
+        <!-- Görev Seçim ve Durum Paneli -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-1">
+                        🎯 Oyun & Görev Modu
+                    </span>
+                    <h2 id="missionTitle" class="text-lg sm:text-xl font-bold text-slate-800">Serbest Keşif Modu</h2>
+                    <p id="missionDesc" class="text-sm text-slate-600 mt-0.5">Kule yüksekliği, kütle ve sürtünmeyi değiştirerek enerjinin nasıl dönüştüğünü özgürce gözlemle.</p>
+                </div>
+
+                <!-- Görev Sekmeleri -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="selectMission(0)" id="btn-mission-0" class="mission-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm">
+                        🔬 Serbest Mod
+                    </button>
+                    <button onclick="selectMission(1)" id="btn-mission-1" class="mission-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        🏅 Görev 1: Güvenli İniş
+                    </button>
+                    <button onclick="selectMission(2)" id="btn-mission-2" class="mission-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        🌬️ Görev 2: Rüzgarı Yen
+                    </button>
+                    <button onclick="selectMission(3)" id="btn-mission-3" class="mission-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        🎯 Görev 3: Hedef 15.000 J
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dinamik Sonuç / Geri Bildirim Kutusu -->
+            <div id="feedbackBanner" class="hidden mt-4 p-4 rounded-xl border flex items-start gap-3 transition-all">
+                <div id="feedbackIcon" class="text-2xl mt-0.5">🎉</div>
+                <div class="flex-1">
+                    <h3 id="feedbackHeading" class="font-bold text-base"></h3>
+                    <p id="feedbackText" class="text-sm mt-1 leading-relaxed"></p>
+                </div>
+                <button onclick="hideFeedback()" class="text-slate-400 hover:text-slate-600 p-1 text-lg font-bold">&times;</button>
+            </div>
+        </section>
+
+        <!-- Orta Grid: Sol/Üst Simülasyon Kanvası + Sağ/Alt Kontroller ve Enerji Göstergeleri -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Sol Sütun (7 birim): Görsel Kanvas ve Kontrol Butonları -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 relative">
+                    <!-- Kanvas Kapsayıcı -->
+                    <div class="w-full h-[320px] sm:h-[390px] bg-sky-100 rounded-xl overflow-hidden relative">
+                        <canvas id="simCanvas"></canvas>
+
+                        <!-- Kanvas Üstü Canlı Hız ve Yükseklik Rozetleri -->
+                        <div class="absolute top-3 right-3 flex flex-col sm:flex-row gap-2 pointer-events-none">
+                            <div class="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-sm border border-slate-200/80 text-xs font-semibold text-slate-700">
+                                📏 Anlık Yükseklik: <span id="badgeHeight" class="text-blue-600 font-bold">30.0 m</span>
+                            </div>
+                            <div class="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-sm border border-slate-200/80 text-xs font-semibold text-slate-700">
+                                🚀 Anlık Sürat: <span id="badgeSpeed" class="text-emerald-600 font-bold">0.0 m/s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Oynatma Kontrolleri -->
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3 px-1">
+                        <div class="flex items-center gap-2">
+                            <button id="btnStart" onclick="startSimulation()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                                <span>Kayışı Başlat</span>
+                            </button>
+                            <button id="btnPause" onclick="togglePause()" disabled class="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:pointer-events-none text-white font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                                <span id="pauseText">Duraklat</span>
+                            </button>
+                            <button onclick="resetSimulation()" class="flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                <span>Sıfırla</span>
+                            </button>
+                        </div>
+
+                        <div class="text-xs text-slate-500 font-medium">
+                            Yerçekimi İvmesi (g) = <strong class="text-slate-700">10 m/s²</strong> alınmıştır.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canlı Enerji Dönüşüm Barları -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <span>📊 Gerçek Zamanlı Enerji Dağılımı</span>
+                        </h3>
+                        <span class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">Birim: Joule (J)</span>
+                    </div>
+
+                    <!-- Çekim Potansiyel Enerjisi -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                            <span class="text-blue-700 flex items-center gap-1.5">🔵 Çekim Potansiyel Enerjisi (PE = m·g·h)</span>
+                            <span id="valPE" class="font-bold text-blue-700">15.000 J (%100)</span>
+                        </div>
+                        <div class="w-full h-4 bg-blue-100 rounded-full overflow-hidden p-0.5">
+                            <div id="barPE" class="energy-bar-fill h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kinetik Enerji -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                            <span class="text-emerald-700 flex items-center gap-1.5">🟢 Kinetik Enerji (KE = ½·m·v²)</span>
+                            <span id="valKE" class="font-bold text-emerald-700">0 J (%0)</span>
+                        </div>
+                        <div class="w-full h-4 bg-emerald-100 rounded-full overflow-hidden p-0.5">
+                            <div id="barKE" class="energy-bar-fill h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Isı Enerjisi (Sürtünme) -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                            <span class="text-orange-700 flex items-center gap-1.5">🟠 Isı Enerjisi / Sürtünme Kaybı (E<sub>Isı</sub>)</span>
+                            <span id="valHeat" class="font-bold text-orange-700">0 J (%0)</span>
+                        </div>
+                        <div class="w-full h-4 bg-orange-100 rounded-full overflow-hidden p-0.5">
+                            <div id="barHeat" class="energy-bar-fill h-full bg-gradient-to-r from-amber-500 to-red-500 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Toplam Enerji (Korunum Göstergesi) -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                            <span class="text-purple-800 flex items-center gap-1.5">🟣 Toplam Enerji (Enerjinin Korunumu)</span>
+                            <span id="valTotal" class="text-purple-800">15.000 J (Sabit)</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden p-0.5">
+                            <div id="barTotal" class="h-full bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Sütun (5 birim): Parametre Kontrolleri + Bilimsel Açıklama + Mini Quiz -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+
+                <!-- Parametre Ayar Kartı -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span>🎛️ Deney Değişkenleri (Parametreler)</span>
+                    </h3>
+
+                    <!-- Kule Yüksekliği -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="sliderHeight" class="text-sm font-bold text-slate-700">🏗️ Kule Yüksekliği (h)</label>
+                            <span id="labelHeight" class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">30 m</span>
+                        </div>
+                        <input type="range" id="sliderHeight" min="10" max="50" step="1" value="30" class="w-full" oninput="updateParameters()">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                            <span>10 m (Alçak)</span>
+                            <span>30 m (Orta)</span>
+                            <span>50 m (Çok Yüksek)</span>
+                        </div>
+                    </div>
+
+                    <!-- Sporcu Kütlesi -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="sliderMass" class="text-sm font-bold text-slate-700">🎒 Sporcu Kütlesi (m)</label>
+                            <span id="labelMass" class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">50 kg</span>
+                        </div>
+                        <input type="range" id="sliderMass" min="30" max="90" step="5" value="50" class="w-full" oninput="updateParameters()">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                            <span>30 kg (Hafif)</span>
+                            <span>60 kg (Orta)</span>
+                            <span>90 kg (Ağır)</span>
+                        </div>
+                    </div>
+
+                    <!-- Sürtünme Seçimi -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">⚙️ Makara ve İp Sürtünmesi</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setFriction('low')" id="fric-low" class="fric-btn p-2.5 rounded-xl border-2 text-center transition cursor-pointer border-slate-200 bg-white hover:border-blue-400">
+                                <div class="text-lg">💧</div>
+                                <div class="text-xs font-bold text-slate-800">Düşük</div>
+                                <div class="text-[10px] text-slate-500">Yağlanmış Makara</div>
+                            </button>
+                            <button type="button" onclick="setFriction('medium')" id="fric-medium" class="fric-btn p-2.5 rounded-xl border-2 text-center transition cursor-pointer border-blue-600 bg-blue-50">
+                                <div class="text-lg">⛓️</div>
+                                <div class="text-xs font-bold text-blue-900">Orta</div>
+                                <div class="text-[10px] text-blue-700">Standart İp</div>
+                            </button>
+                            <button type="button" onclick="setFriction('high')" id="fric-high" class="fric-btn p-2.5 rounded-xl border-2 text-center transition cursor-pointer border-slate-200 bg-white hover:border-orange-400">
+                                <div class="text-lg">🔥</div>
+                                <div class="text-xs font-bold text-slate-800">Yüksek</div>
+                                <div class="text-[10px] text-slate-500">Paslı / Rüzgarlı</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hızlı Bilgi ve Mini Quiz Paneli -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-800">🧠 Hızlı Fen Testi (3 Soru)</h3>
+                            <span id="quizScoreBadge" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Skor: 0 / 3</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3">Simülasyonda gözlemlediğin enerji dönüşümlerine göre soruları yanıtla:</p>
+
+                        <!-- Quiz Konteyneri -->
+                        <div id="quizContainer" class="space-y-3">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>💡 İpucu: Yüksek sürtünmede makaradaki kıvılcımlara dikkat et!</span>
+                        <button onclick="resetQuiz()" class="text-indigo-600 hover:underline font-semibold cursor-pointer">Testi Sıfırla</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /**
+         * 7. SINIF FEN BİLİMLERİ: ZİPLİNE ENERJİ DÖNÜŞÜMÜ SİMÜLASYONU
+         * Fizik Modeli:
+         * - Başlangıçta kişi h yüksekliğindedir (Varış platformu referans 0 m kabul edilir).
+         * - Başlangıç Çekim Potansiyel Enerjisi: PE_initial = m * g * h (g = 10 m/s^2)
+         * - İp boyunca ilerleme oranı: p (0.0 -> 1.0)
+         * - Anlık yükseklik: h_current = h * (1 - p)
+         * - Anlık Potansiyel Enerji: PE = m * g * h_current
+         * - Sürtünme nedeniyle kaybolan (Isıya dönüşen) enerji oranı: frictionLossRatio
+         *   * Düşük sürtünme: Başlangıç enerjisinin %10'u kadar toplam sürtünme işi
+         *   * Orta sürtünme: Başlangıç enerjisinin %35'i kadar toplam sürtünme işi
+         *   * Yüksek sürtünme: Başlangıç enerjisinin %78'i kadar (veya yüksek sabit sürtünme kuvveti ile yarı yolda durdurabilecek kadar)
+         * - Enerjinin Korunumu: PE_initial = PE + KE + Heat  =>  KE = PE_initial - PE - Heat
+         */
+
+        // --- DURUM DEĞİŞKENLERİ ---
+        const g = 10; // Yerçekimi ivmesi (m/s^2)
+        let towerHeight = 30; // metre (10 - 50)
+        let mass = 50; // kg (30 - 90)
+        let frictionLevel = 'medium'; // 'low', 'medium', 'high'
+
+        // Simülasyon hareket durumu
+        let isRunning = false;
+        let isPaused = false;
+        let progress = 0; // 0 (başlangıç kulesi) -> 1 (varış platformu)
+        let currentSpeed = 0; // m/s
+        let animationFrameId = null;
+        let lastTimestamp = null;
+
+        // Enerji değerleri (Joule)
+        let initialPE = 0;
+        let currentPE = 0;
+        let currentKE = 0;
+        let currentHeat = 0;
+
+        // Parçacık (Kıvılcım / Isı efekti) dizisi
+        let sparks = [];
+
+        // Aktif Görev (0: Serbest, 1: Güvenli İniş, 2: Rüzgarı Yen, 3: Tam 15.000 J)
+        let currentMission = 0;
+
+        const missions = [
+            {
+                title: "Serbest Keşif Modu",
+                desc: "Kule yüksekliği, kütle ve sürtünmeyi değiştirerek çekim potansiyel enerjisinin kinetik ve ısı enerjisine dönüşümünü özgürce gözlemle."
+            },
+            {
+                title: "Görev 1: Güvenli Hızla Varış Platformuna Ulaş!",
+                desc: "Hedef: Karşı platforma ulaş ama varış süratin 16 m/s'yi GEÇMESİN (Çok hızlı çarparsan güvenlik ağı yırtılır!). Yükseklik ve sürtünmeyi dengele."
+            },
+            {
+                title: "Görev 2: Paslı Makara ve Rüzgarı Yen!",
+                desc: "Hedef: Sürtünme 'Yüksek (Paslı/Rüzgarlı)' ayarındayken yarı yolda durmadan varış platformuna ulaşmayı başar!"
+            },
+            {
+                title: "Görev 3: Tam 15.000 J Kinetik Enerji ile Bitiş!",
+                desc: "Hedef: Varış çizgisini geçtiğin anda Kinetik Enerjin (KE) 14.000 J ile 16.000 J arasında olsun. (İpucu: Kütle ve yüksekliği hesapla!)"
+            }
+        ];
+
+        // --- KANVAS KURULUMU ---
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawScene();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // --- SÜRTÜNME KATSAYISI HESAPLAMA ---
+        // İp boyunca birim ilerleme başına sürtünmeye harcanan enerjiyi belirler.
+        // Yüksek sürtünmede eğer kule alçaksa potansiyel enerji yetmez ve sporcu yolda durur!
+        function getFrictionWorkTotal() {
+            // Sabit bir sürtünme direnci + yüksekliğe bağlı hava/makara sürtünmesi
+            // Öyle ayarlıyoruz ki:
+            // - Low: çok az ısı kaybı (~%12)
+            // - Medium: orta ısı kaybı (~%35)
+            // - High: yüksek sabit sürtünme bariyeri (kule <= 26m ise yolda kalır!)
+            if (frictionLevel === 'low') {
+                return mass * g * (towerHeight * 0.12);
+            } else if (frictionLevel === 'medium') {
+                return mass * g * (towerHeight * 0.36);
+            } else {
+                // Yüksek sürtünme: En az 28 metrelik potansiyel enerji gerektirir
+                return mass * g * (22 + towerHeight * 0.25);
+            }
+        }
+
+        // --- PARAMETRE GÜNCELLEME ---
+        function updateParameters() {
+            if (isRunning) {
+                resetSimulation(false);
+            }
+            towerHeight = parseInt(document.getElementById('sliderHeight').value, 10);
+            mass = parseInt(document.getElementById('sliderMass').value, 10);
+
+            document.getElementById('labelHeight').textContent = `${towerHeight} m`;
+            document.getElementById('labelMass').textContent = `${mass} kg`;
+
+            recalculateEnergies();
+            updateUI();
+            drawScene();
+        }
+
+        function setFriction(level) {
+            if (isRunning) {
+                resetSimulation(false);
+            }
+            frictionLevel = level;
+
+            // Buton stillerini güncelle
+            document.querySelectorAll('.fric-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'bg-blue-50', 'border-orange-500', 'bg-orange-50');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+
+            const activeBtn = document.getElementById(`fric-${level}`);
+            if (level === 'high') {
+                activeBtn.classList.remove('border-slate-200', 'bg-white');
+                activeBtn.classList.add('border-orange-500', 'bg-orange-50');
+            } else {
+                activeBtn.classList.remove('border-slate-200', 'bg-white');
+                activeBtn.classList.add('border-blue-600', 'bg-blue-50');
+            }
+
+            recalculateEnergies();
+            updateUI();
+            drawScene();
+        }
+
+        // --- ENERJİ HESAPLAMALARI ---
+        function recalculateEnergies() {
+            initialPE = mass * g * towerHeight;
+            const currentH = towerHeight * (1 - progress);
+            currentPE = Math.max(0, mass * g * currentH);
+
+            const totalFrictionNeeded = getFrictionWorkTotal();
+            // O ana kadar sürtünmeye dönüşen ısı enerjisi
+            const potentialHeat = totalFrictionNeeded * progress;
+
+            // Harcanan potansiyel enerji = initialPE - currentPE
+            const droppedPE = initialPE - currentPE;
+
+            if (droppedPE <= potentialHeat && progress > 0.01) {
+                // Tüm harcanan potansiyel enerji ısıya gitti, kinetik enerji sıfırlandı (yolda durdu!)
+                currentHeat = droppedPE;
+                currentKE = 0;
+                currentSpeed = 0;
+            } else {
+                currentHeat = potentialHeat;
+                currentKE = Math.max(0, droppedPE - currentHeat);
+                // KE = 0.5 * m * v^2 => v = sqrt(2 * KE / m)
+                currentSpeed = Math.sqrt((2 * currentKE) / mass);
+            }
+        }
+
+        function updateUI() {
+            const currentH = towerHeight * (1 - progress);
+            document.getElementById('badgeHeight').textContent = `${currentH.toFixed(1)} m`;
+            document.getElementById('badgeSpeed').textContent = `${currentSpeed.toFixed(1)} m/s`;
+
+            const pePct = initialPE > 0 ? Math.round((currentPE / initialPE) * 100) : 0;
+            const kePct = initialPE > 0 ? Math.round((currentKE / initialPE) * 100) : 0;
+            const heatPct = initialPE > 0 ? Math.max(0, 100 - pePct - kePct) : 0;
+
+            document.getElementById('valPE').textContent = `${Math.round(currentPE).toLocaleString('tr-TR')} J (%${pePct})`;
+            document.getElementById('barPE').style.width = `${pePct}%`;
+
+            document.getElementById('valKE').textContent = `${Math.round(currentKE).toLocaleString('tr-TR')} J (%${kePct})`;
+            document.getElementById('barKE').style.width = `${kePct}%`;
+
+            document.getElementById('valHeat').textContent = `${Math.round(currentHeat).toLocaleString('tr-TR')} J (%${heatPct})`;
+            document.getElementById('barHeat').style.width = `${heatPct}%`;
+
+            document.getElementById('valTotal').textContent = `${Math.round(initialPE).toLocaleString('tr-TR')} J (Sabit)`;
+        }
+
+        // --- SİMÜLASYON KONTROLLERİ ---
+        function startSimulation() {
+            if (progress >= 1 || (progress > 0.02 && currentKE <= 0)) {
+                resetSimulation(false);
+            }
+            hideFeedback();
+            isRunning = true;
+            isPaused = false;
+            lastTimestamp = null;
+
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnStart').classList.add('opacity-50');
+            document.getElementById('btnPause').disabled = false;
+            document.getElementById('pauseText').textContent = "Duraklat";
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function togglePause() {
+            if (!isRunning) return;
+            isPaused = !isPaused;
+            document.getElementById('pauseText').textContent = isPaused ? "Devam Et" : "Duraklat";
+            if (!isPaused) {
+                lastTimestamp = null;
+                animationFrameId = requestAnimationFrame(gameLoop);
+            }
+        }
+
+        function resetSimulation(clearBanner = true) {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            isRunning = false;
+            isPaused = false;
+            progress = 0;
+            currentSpeed = 0;
+            sparks = [];
+
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnStart').classList.remove('opacity-50');
+            document.getElementById('btnPause').disabled = true;
+            document.getElementById('pauseText').textContent = "Duraklat";
+
+            if (clearBanner) hideFeedback();
+
+            recalculateEnergies();
+            updateUI();
+            drawScene();
+        }
+
+        // --- ANA ANİMASYON DÖNGÜSÜ ---
+        function gameLoop(timestamp) {
+            if (!isRunning || isPaused) return;
+            if (!lastTimestamp) lastTimestamp = timestamp;
+
+            const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05); // saniye cinsinden fark
+            lastTimestamp = timestamp;
+
+            // İlk harekete geçişte küçük bir başlangıç ivmesi ver
+            const effectiveSpeed = Math.max(currentSpeed, 2.2);
+            // İp uzunluğu görsel ve fiziksel olarak ~60 metre ölçeğinde simüle edilir
+            const ropeLengthMeters = 60;
+            progress += (effectiveSpeed * dt) / ropeLengthMeters;
+
+            if (progress > 1) progress = 1;
+
+            recalculateEnergies();
+            updateUI();
+
+            // Sürtünme kıvılcımı üretimi
+            if (currentSpeed > 1 && (frictionLevel === 'high' || (frictionLevel === 'medium' && currentSpeed > 12))) {
+                spawnSparks();
+            }
+            updateSparks(dt);
+            drawScene();
+
+            // Bitiş veya Yolda Kalma Kontrolü
+            if (progress >= 1) {
+                finishRun(true);
+                return;
+            } else if (progress > 0.05 && currentKE <= 0.5) {
+                // Sürtünme yüzünden yarı yolda durdu!
+                finishRun(false);
+                return;
+            }
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        // --- SONUÇ VE GÖREV DEĞERLENDİRME ---
+        function finishRun(reachedEnd) {
+            isRunning = false;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnStart').classList.remove('opacity-50');
+            document.getElementById('btnPause').disabled = true;
+
+            const finalSpeed = currentSpeed.toFixed(1);
+            const finalKE = Math.round(currentKE);
+            const finalHeat = Math.round(currentHeat);
+
+            if (!reachedEnd) {
+                // Yarı yolda durdu
+                showFeedback(
+                    "error",
+                    "⚠️ İpin Ortasında Takılı Kaldın!",
+                    `Başlangıçtaki ${Math.round(initialPE).toLocaleString('tr-TR')} J çekim potansiyel enerjisinin tamamı sürtünme nedeniyle ısı enerjisine dönüştü ve kinetik enerjin sıfırlandı. Karşıya ulaşmak için kule yüksekliğini artırmalı veya sürtünmeyi azaltmalısın.`
+                );
+                return;
+            }
+
+            // Hedefe ulaştı - Görevlere göre değerlendir
+            if (currentMission === 0) {
+                showFeedback(
+                    "success",
+                    "🎉 Kayış Tamamlandı! Enerji Dönüşümü Gözlemlendi",
+                    `Varış noktasına ${finalSpeed} m/s süratle ulaştın. Başlangıçtaki ${Math.round(initialPE).toLocaleString('tr-TR')} J potansiyel enerjinin ${finalKE.toLocaleString('tr-TR')} J kadarı kinetik enerjiye, ${finalHeat.toLocaleString('tr-TR')} J kadarı ise sürtünmeyle ısı enerjisine dönüştü.`
+                );
+            } else if (currentMission === 1) {
+                // Görev 1: Güvenli iniş (Sürat <= 16 m/s)
+                if (currentSpeed <= 16) {
+                    showFeedback(
+                        "success",
+                        "🏅 Görev 1 Başarılı: Güvenli İniş!",
+                        `Harika! ${finalSpeed} m/s süratle güvenlik sınırının (16 m/s) altında kalarak yumuşak bir iniş yaptın. Kule yüksekliğini ve sürtünmeyi dengeli ayarladın!`
+                    );
+                } else {
+                    showFeedback(
+                        "warning",
+                        "💥 Çok Hızlı Çarptın! (Sürat: " + finalSpeed + " m/s)",
+                        `Kule çok yüksek veya sürtünme çok düşük olduğu için potansiyel enerjinin çok fazlası kinetik enerjiye dönüştü ve 16 m/s sınırını aştın. Kule yüksekliğini düşürmeyi veya sürtünmeyi artırmayı dene.`
+                    );
+                }
+            } else if (currentMission === 2) {
+                // Görev 2: Yüksek sürtünmeyi yen
+                if (frictionLevel === 'high') {
+                    showFeedback(
+                        "success",
+                        "🌬️ Görev 2 Başarılı: Rüzgarı ve Sürtünmeyi Yendin!",
+                        `Tebrikler! Yüksek sürtünmeye (${finalHeat.toLocaleString('tr-TR')} J ısı kaybına) rağmen yeterli kule yüksekliği seçerek varış platformuna ${finalSpeed} m/s süratle ulaştın.`
+                    );
+                } else {
+                    showFeedback(
+                        "warning",
+                        "⚙️ Görev Kuralı Hatırlatması",
+                        `Varış noktasına ulaştın ancak bu görev için sürtünme ayarını 'Yüksek (Paslı / Rüzgarlı)' seçmelisin. Sürtünmeyi artırıp tekrar dene!`
+                    );
+                }
+            } else if (currentMission === 3) {
+                // Görev 3: 14.000 J - 16.000 J arası KE
+                if (finalKE >= 14000 && finalKE <= 16000) {
+                    showFeedback(
+                        "success",
+                        "🎯 Görev 3 Başarılı: Tam Hedef Kinetik Enerji!",
+                        `Mükemmel hesaplama! Bitiş çizgisini tam ${finalKE.toLocaleString('tr-TR')} J kinetik enerji ile geçtin. Kütle, yükseklik ve ısı kaybı arasındaki ilişkiyi ustaca kurdun.`
+                    );
+                } else {
+                    const diffHint = finalKE < 14000 ? "daha yüksek bir kule veya daha fazla kütle seçerek başlangıç potansiyel enerjisini artırmalısın." : "kule yüksekliğini veya kütleyi biraz azaltmalısın.";
+                    showFeedback(
+                        "warning",
+                        `🎯 Hedef Kaçtı (Kinetik Enerji: ${finalKE.toLocaleString('tr-TR')} J)`,
+                        `Hedefimiz 14.000 J – 16.000 J aralığıydı. İstediğin kinetik enerjiye ulaşmak için ${diffHint}`
+                    );
+                }
+            }
+        }
+
+        function selectMission(index) {
+            currentMission = index;
+            document.getElementById('missionTitle').textContent = missions[index].title;
+            document.getElementById('missionDesc').textContent = missions[index].desc;
+
+            document.querySelectorAll('.mission-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                }
+            });
+
+            if (index === 2) {
+                setFriction('high');
+            }
+            resetSimulation(true);
+        }
+
+        function showFeedback(type, heading, text) {
+            const banner = document.getElementById('feedbackBanner');
+            const icon = document.getElementById('feedbackIcon');
+            banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-amber-50', 'border-amber-300', 'text-amber-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                icon.textContent = '🎉';
+            } else if (type === 'warning') {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                icon.textContent = '💡';
+            } else {
+                banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                icon.textContent = '🛑';
+            }
+
+            document.getElementById('feedbackHeading').textContent = heading;
+            document.getElementById('feedbackText').textContent = text;
+        }
+
+        function hideFeedback() {
+            document.getElementById('feedbackBanner').classList.add('hidden');
+        }
+
+        // --- KIVILCIM / ISI PARÇACIK EFEKTİ ---
+        function getTrolleyCoordinates(w, h) {
+            const groundY = h - 42;
+            const startX = 75;
+            const endX = w - 75;
+
+            // Kule yüksekliğine göre dinamik Y konumu (10m -> alçak, 50m -> çok yüksek)
+            const minTopY = 58;
+            const maxTopY = groundY - 95;
+            const heightRatio = (towerHeight - 10) / 40; // 0 .. 1
+            const startY = maxTopY - heightRatio * (maxTopY - minTopY);
+            const endY = groundY - 52;
+
+            const currentX = startX + (endX - startX) * progress;
+            const currentY = startY + (endY - startY) * progress;
+
+            return { startX, startY, endX, endY, currentX, currentY, groundY };
+        }
+
+        function spawnSparks() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const coords = getTrolleyCoordinates(rect.width, rect.height);
+            const count = frictionLevel === 'high' ? 3 : 1;
+
+            for (let i = 0; i < count; i++) {
+                sparks.push({
+                    x: coords.currentX,
+                    y: coords.currentY,
+                    vx: -20 - Math.random() * 45,
+                    vy: -15 - Math.random() * 35,
+                    life: 0.45 + Math.random() * 0.25,
+                    maxLife: 0.7,
+                    color: frictionLevel === 'high' ? '#f97316' : '#facc15'
+                });
+            }
+        }
+
+        function updateSparks(dt) {
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.x += s.vx * dt;
+                s.y += s.vy * dt;
+                s.vy += 90 * dt; // yerçekimi
+                s.life -= dt;
+                if (s.life <= 0) {
+                    sparks.splice(i, 1);
+                }
+            }
+        }
+
+        // --- KANVAS ÇİZİMİ ---
+        function drawScene() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Gökyüzü Gradyanı
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, '#bae6fd');
+            skyGrad.addColorStop(0.7, '#e0f2fe');
+            skyGrad.addColorStop(1, '#f0fdf4');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Dekoratif Bulutlar ve Uzak Dağlar
+            drawBackgroundElements(w, h);
+
+            const coords = getTrolleyCoordinates(w, h);
+
+            // 3. Zemin (Çimen ve Toprak)
+            ctx.fillStyle = '#22c55e';
+            ctx.fillRect(0, coords.groundY, w, 12);
+            ctx.fillStyle = '#15803d';
+            ctx.fillRect(0, coords.groundY + 12, w, h - coords.groundY - 12);
+
+            // Yükseklik Kesikli Referans Çizgisi
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(coords.startX, coords.startY);
+            ctx.lineTo(coords.startX, coords.groundY);
+            ctx.stroke();
+            ctx.restore();
+
+            // 4. Başlangıç Kulesi (Sol)
+            drawTower(coords.startX, coords.startY, coords.groundY, true);
+
+            // 5. Varış Platformu (Sağ)
+            drawTower(coords.endX, coords.endY, coords.groundY, false);
+
+            // 6. Çelik Zipline İpi
+            ctx.save();
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(coords.startX, coords.startY);
+            ctx.lineTo(coords.endX, coords.endY);
+            ctx.stroke();
+
+            // İp parlama çizgisi
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(coords.startX, coords.startY - 1);
+            ctx.lineTo(coords.endX, coords.endY - 1);
+            ctx.stroke();
+            ctx.restore();
+
+            // 7. Makara ve Sporcu Karakteri
+            drawRider(coords.currentX, coords.currentY);
+
+            // 8. Sürtünme Kıvılcımları
+            sparks.forEach(s => {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+
+        function drawBackgroundElements(w, h) {
+            // Güneş
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(w - 65, 52, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Uzak Tepeler
+            ctx.fillStyle = '#bbf7d0';
+            ctx.beginPath();
+            ctx.moveTo(0, h - 42);
+            ctx.quadraticCurveTo(w * 0.25, h - 135, w * 0.55, h - 42);
+            ctx.quadraticCurveTo(w * 0.8, h - 115, w, h - 42);
+            ctx.fill();
+
+            // Bulutlar
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            drawCloud(130, 55, 0.9);
+            drawCloud(w * 0.52, 42, 0.75);
+        }
+
+        function drawCloud(x, y, scale) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            ctx.beginPath();
+            ctx.arc(0, 0, 18, 0, Math.PI * 2);
+            ctx.arc(16, -5, 22, 0, Math.PI * 2);
+            ctx.arc(34, 0, 17, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawTower(x, topY, groundY, isStart) {
+            const towerW = 34;
+            ctx.save();
+
+            // Kule Gövdesi (Çelik Kafes Görünümü)
+            ctx.fillStyle = isStart ? '#475569' : '#0f766e';
+            ctx.fillRect(x - towerW / 2, topY, towerW, groundY - topY);
+
+            // Çapraz Destek Çizgileri
+            ctx.strokeStyle = isStart ? '#94a3b8' : '#5eead4';
+            ctx.lineWidth = 2;
+            const step = 28;
+            for (let y = topY; y < groundY - 10; y += step) {
+                const nextY = Math.min(y + step, groundY);
+                ctx.beginPath();
+                ctx.moveTo(x - towerW / 2, y);
+                ctx.lineTo(x + towerW / 2, nextY);
+                ctx.moveTo(x + towerW / 2, y);
+                ctx.lineTo(x - towerW / 2, nextY);
+                ctx.stroke();
+            }
+
+            // Üst Platform Tablası
+            ctx.fillStyle = isStart ? '#1e293b' : '#115e59';
+            ctx.fillRect(x - 24, topY - 4, 48, 8);
+
+            // Etiket
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(isStart ? `BAŞLANGIÇ (${towerHeight}m)` : 'VARIŞ (0m)', x, topY - 14);
+
+            ctx.restore();
+        }
+
+        function drawRider(x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Kütle arttıkça sporcunun çantası/ölçeği hafifçe büyür
+            const massScale = 0.88 + ((mass - 30) / 60) * 0.28;
+            ctx.scale(massScale, massScale);
+
+            // Makara Tekerleği
+            ctx.fillStyle = frictionLevel === 'high' ? '#ea580c' : '#2563eb';
+            ctx.beginPath();
+            ctx.arc(0, -4, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(0, -4, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Askı Halatı
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(0, 2);
+            ctx.lineTo(0, 18);
+            ctx.stroke();
+
+            // Sporcu Gövdesi
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(-9, 18, 18, 22, 6);
+            ctx.fill();
+
+            // Sırt Çantası (Kütleyi temsil eder)
+            ctx.fillStyle = '#1d4ed8';
+            ctx.beginPath();
+            ctx.roundRect(-14, 20, 6, 16, 3);
+            ctx.fill();
+
+            // Kafa ve Kask
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.arc(2, 12, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Kask
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(2, 10, 8, Math.PI, 0);
+            ctx.fill();
+
+            // Bacaklar (Hareket hızına göre hafif geriye savrulur)
+            const legAngle = Math.min(0.45, currentSpeed * 0.02);
+            ctx.save();
+            ctx.translate(0, 39);
+            ctx.rotate(legAngle);
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 4.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-3, 0);
+            ctx.lineTo(-5, 14);
+            ctx.moveTo(3, 0);
+            ctx.lineTo(5, 14);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        // --- MİNİ QUIZ VERİSİ VE YÖNETİMİ ---
+        const quizQuestions = [
+            {
+                q: "1. Kule yüksekliğini 20 m'den 50 m'ye çıkardığımızda başlangıçtaki hangi enerji artar?",
+                options: ["Çekim Potansiyel Enerjisi", "Isı Enerjisi"],
+                correct: 0
+            },
+            {
+                q: "2. Sürtünmeli (paslı) makara kullanıldığında enerjinin bir kısmı hangi enerjiye dönüşür?",
+                options: ["Esneklik Potansiyel", "Isı Enerjisi"],
+                correct: 1
+            },
+            {
+                q: "3. İple kayma boyunca 'Toplam Enerji' nasıl değişir?",
+                options: ["Sürekli azalır", "Sabit kalır (Korunur)"],
+                correct: 1
+            }
+        ];
+
+        let userAnswers = [null, null, null];
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((item, qIdx) => {
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs';
+
+                let buttonsHtml = '';
+                item.options.forEach((opt, oIdx) => {
+                    let btnClass = 'bg-white border-slate-300 text-slate-700 hover:bg-indigo-50';
+                    if (userAnswers[qIdx] !== null) {
+                        if (oIdx === item.correct) {
+                            btnClass = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                        } else if (oIdx === userAnswers[qIdx]) {
+                            btnClass = 'bg-rose-500 border-rose-500 text-white';
+                        } else {
+                            btnClass = 'bg-white border-slate-200 text-slate-400';
+                        }
+                    }
+
+                    buttonsHtml += `
+                        <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-2.5 py-1.5 rounded-lg border text-left transition cursor-pointer ${btnClass}">
+                            ${opt}
+                        </button>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="font-semibold text-slate-800 mb-2">${item.q}</div>
+                    <div class="grid grid-cols-2 gap-2">${buttonsHtml}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizQuestions[idx].correct ? 1 : 0), 0);
+            document.getElementById('quizScoreBadge').textContent = `Skor: ${score} / 3`;
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            userAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            userAnswers = [null, null, null];
+            renderQuiz();
+        }
+
+        // --- SAYFA YÜKLENDİĞİNDE BAŞLAT ---
+        window.onload = function () {
+            resizeCanvas();
+            updateParameters();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
